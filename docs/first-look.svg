@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="460" viewBox="0 0 1160 460" role="img" aria-labelledby="title">
+<title id="title">Menu guide. Select Vicki in Recommended, browse outfits with the arrows and switch skin with T. Enter applies the look and R restores it.</title>
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#181818"/><stop offset="1" stop-color="#999"/></linearGradient><clipPath id="city"><rect x="321" y="46" width="252" height="105"/></clipPath></defs>
+<rect width="1160" height="460" rx="16" fill="#171614"/>
+<path d="M0 370L290 0h210L144 460H0zM470 460L850 0h-74L396 460z" fill="#201e1c"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="38" y="39" width="550" height="387" rx="4" fill="#080808" stroke="#484643" stroke-width="2"/>
+<g clip-path="url(#city)"><path d="M321 46h252v105H321z" fill="url(#sky)"/><circle cx="460" cy="106" r="52" fill="#fff3db"/>
+<path d="M404 101h110" stroke="#737373" stroke-width="1"/><path d="M404 107h110" stroke="#737373" stroke-width="1.5"/><path d="M404 113h110" stroke="#737373" stroke-width="2"/><path d="M404 119h110" stroke="#737373" stroke-width="2.5"/><path d="M404 125h110" stroke="#737373" stroke-width="3"/><path d="M404 131h110" stroke="#737373" stroke-width="3.5"/>
+<path d="M321 46h85l-48 109h-37zM320 155l32-36h17v-13h12V88h12v40h10v-16h14v10h15v14h31v-13h20v7h12V86h13v30h10V97h7v36h8V80h30v40h15v39z" fill="#090909"/>
+<path d="M557 164Q544 101 527 67M535 165Q502 104 528 67" stroke="#060606" fill="none" stroke-width="5"/>
+<g transform="translate(528,67)"><path transform="rotate(0)" d="M0 0Q28 -18 66 8Q34 -2 0 3Z" fill="#050505"/><path transform="rotate(28)" d="M0 0Q28 -18 66 8Q34 -2 0 3Z" fill="#050505"/><path transform="rotate(58)" d="M0 0Q28 -18 66 8Q34 -2 0 3Z" fill="#050505"/><path transform="rotate(98)" d="M0 0Q28 -18 66 8Q34 -2 0 3Z" fill="#050505"/><path transform="rotate(145)" d="M0 0Q28 -18 66 8Q34 -2 0 3Z" fill="#050505"/><path transform="rotate(176)" d="M0 0Q28 -18 66 8Q34 -2 0 3Z" fill="#050505"/><path transform="rotate(208)" d="M0 0Q28 -18 66 8Q34 -2 0 3Z" fill="#050505"/><path transform="rotate(235)" d="M0 0Q28 -18 66 8Q34 -2 0 3Z" fill="#050505"/><path transform="rotate(285)" d="M0 0Q28 -18 66 8Q34 -2 0 3Z" fill="#050505"/><path transform="rotate(324)" d="M0 0Q28 -18 66 8Q34 -2 0 3Z" fill="#050505"/></g></g>
+<g fill="white"><text x="60" y="114" font-family="Georgia,serif" font-size="61" font-style="italic">Lucia</text><text x="242" y="114" font-weight="bold" font-size="31">MORPH</text><text x="67" y="138" font-size="14" fill="#bcbcbc">—   dev by syst3m</text>
+<text x="63" y="188" font-size="24" font-weight="bold">Recommended</text><text x="559" y="187" font-size="17" text-anchor="end" fill="#c6c6c6">Q / E    •    LB / RB</text>
+<path d="M63 204h496" stroke="#444" stroke-width="3" stroke-dasharray="79 5"/><path d="M63 204h79" stroke="white" stroke-width="3"/>
+<rect x="51" y="218" width="523" height="45" fill="white"/><g fill="#111"><text x="64" y="247" font-size="16">001</text><text x="116" y="248" font-size="22" font-weight="bold">Vicki</text><text x="558" y="248" font-size="21" text-anchor="end">‹  03 / 15  ›</text></g>
+<text x="64" y="292" font-size="16" fill="#999">002</text><text x="116" y="293" font-size="22">Mandy</text>
+<rect x="40" y="307" width="546" height="39" fill="#242424"/><text x="64" y="334" font-size="19">T    Lucia’s skin</text><text x="558" y="334" text-anchor="end" font-size="17">1 / 2</text>
+<g font-size="16" fill="#ccc"><text x="64" y="370">← →  Outfit</text><text x="313" y="370" text-anchor="middle">Z / X  Rotate</text><text x="558" y="370" text-anchor="end">F4 / B  Close</text></g>
+<path d="M63 383h496" stroke="#333"/><text x="64" y="410" font-size="18">Enter / A   Apply</text><text x="558" y="410" font-size="18" text-anchor="end">R / Y   Restore</text>
+<text x="647" y="76" font-size="18" fill="#ff875c" letter-spacing="4" font-weight="bold">MENU GUIDE   /   QWERTY</text>
+<g transform="translate(647,148)"><text font-size="23" fill="#ff875c">01</text><text x="54" font-size="31" font-weight="bold">Browse outfits</text><text x="54" y="35" font-size="19" fill="#d2ccc3">Use ← and → to cycle through 15 looks.</text></g><g transform="translate(647,256)"><text font-size="23" fill="#ff875c">02</text><text x="54" font-size="31" font-weight="bold">Compare skin tones</text><text x="54" y="35" font-size="20" fill="#d2ccc3">Press T to switch the preview.</text></g><g transform="translate(647,364)"><text font-size="23" fill="#ff875c">03</text><text x="54" font-size="31" font-weight="bold">Wear it or go back</text><text x="54" y="35" font-size="20" fill="#d2ccc3">Enter applies your look. R restores Lucia.</text></g>
+</g></g></svg>
