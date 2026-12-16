@@ -215,11 +215,11 @@ bool prepare(const PedCatalogEntry& row,unsigned look,unsigned serial){
 // Keep the tested automatic path if a model does not support a preview.
 void directApply(const PedCatalogEntry& row,unsigned look){
     auto p=current();
-    if(!eligible(p)){note("MorphMenu | Personnage féminin à pied requis");return;}
+    if(!eligible(p)){note("MorphMenu | Switch to Lucia and exit your vehicle");return;}
     auto q=vh::invoke<Vector3>(pos,p,false); q.z-=3;
     Entity e{};
     if(!spawnPed(row.model_hash64,q,0.f,&e)||!live(e)||e==current()){
-        note("MorphMenu | Modèle indisponible");return;
+        note("MorphMenu | Model unavailable");return;
     }
     if(nativeExists(show)) vh::invoke<void>(show,e,false);
     if(nativeExists(freeze)) vh::invoke<void>(freeze,e,true);
@@ -237,7 +237,7 @@ void directApply(const PedCatalogEntry& row,unsigned look){
         if(ok)for(int i=0;i<3;i++)WAIT(0);
     }
     if(ok&&current()==p&&live(e)&&e!=p) attempt(e,requiredLayers(row,look),lease,row,look);
-    else note("MorphMenu | Tenue refusée • essaie Auto avec ← depuis 01");
+    else note("MorphMenu | Outfit unavailable • Press ← on outfit 01 to try Auto");
     if(lease.valid())vh::invoke<void>(freeModelLook,lease);
     if(live(e)&&e!=current()) vh::invoke<void>(drop,reinterpret_cast<uint64_t>(&e));
 }

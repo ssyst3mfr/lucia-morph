@@ -1,3 +1,21 @@
+# Lucia Morph v0.8.1
+
+**English is now the default language throughout the in-game menu.** This update covers the six categories, all 707 catalogue entries, skin options, button prompts, 3D preview status, notifications and error messages. Vicki and Mandy are under **Recommended**.
+
+Keyboard layout detection is independent of the menu language. Use **Q/E** and **Z/X** on QWERTY or **A/E** and **W/X** on AZERTY. Controller bindings and the saved look format are unchanged. The [French guide](https://github.com/ssyst3mfr/lucia-morph/blob/v0.8.1/docs/FR.md) remains available.
+
+## Install or update
+
+Close the game. With ViceHook installed, run this from any PowerShell directory. Replace only `D:\VODKA\mods` with the full path of the folder containing `ViceHook.dll`.
+
+```powershell
+& ([scriptblock]::Create((Invoke-WebRequest -UseBasicParsing 'https://raw.githubusercontent.com/ssyst3mfr/lucia-morph/v0.8.1/install.ps1').Content)) -ModsDir 'D:\VODKA\mods'
+```
+
+For manual installation, extract **LuciaMorph-v0.8.1.zip** and copy the two files inside its mods folder next to ViceHook.dll. Keep your existing LuciaMorph.last to resume your previous selection. Launch GTA VI story mode 1.0.2.1, switch to Lucia and press F4 on foot.
+
+[Full controls and troubleshooting](https://github.com/ssyst3mfr/lucia-morph/tree/v0.8.1#controls)
+
 # Lucia Morph v0.8.0
 
 First public release by **syst3m** for GTA VI story mode 1.0.2.1 on Windows x64. The interface is in French.

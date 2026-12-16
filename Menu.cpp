@@ -20,7 +20,7 @@ constexpr uint64_t player=0x6471F11FF69D8A77ull,exists=0xD1F0E9882BD42914ull,
  worn=0xC876053467457493ull;
 constexpr int page=9;
 constexpr unsigned invalid=0xffff;
-const char* groups[]={"Recommandé","Passantes","Métiers","Services publics","Groupes","Missions"};
+const char* groups[]={"Recommended","Pedestrians","Jobs","Public Services","Groups","Missions"};
 constexpr int groupCount=int(std::size(groups));
 std::vector<const PedCatalogEntry*> tabs[groupCount];
 struct Favorite { const char* key; const char* label; };
@@ -115,7 +115,7 @@ bool beginLoad(unsigned collection){
     } __except(EXCEPTION_EXECUTE_HANDLER){disabled=true;return false;}
 }
 bool loadAndApply(unsigned collection,Entity target){
-    if(!beginLoad(collection)){note("MorphMenu | Chargement refusé");return false;}
+    if(!beginLoad(collection)){note("MorphMenu | Could not load outfit");return false;}
     auto start=GetTickCount64();
     do {
         WAIT(0);
@@ -131,7 +131,7 @@ bool loadAndApply(unsigned collection,Entity target){
         if(result) WAIT(0);
         return result;
     } while(GetTickCount64()-start<8000);
-    note("MorphMenu | Délai de chargement dépassé");return false;
+    note("MorphMenu | Loading timed out");return false;
 }
 void forget(){
     Entity empty{};replaceLook(empty);
@@ -141,18 +141,18 @@ void forget(){
 bool restore(){
     if(!valid(backup)) return true;
     if(!live(owner)||vh::invoke<uint64_t>(model,owner)!=ownerModel){
-        forget();note("MorphMenu | Personnage initial indisponible");return false;
+        forget();note("MorphMenu | Original character unavailable");return false;
     }
     if(!loadAndApply(backup,owner) && (!live(owner)||vh::invoke<uint64_t>(model,owner)!=ownerModel||!vh::invoke<bool>(equip,backup,0ull,owner,0u))){
-        note("MorphMenu | Restauration refusée : réessayer avec R");return false;
+        note("MorphMenu | Restore failed • Press R to retry");return false;
     }
-    forget();note("MorphMenu | Retour demandé au jeu");return true;
+    forget();note("MorphMenu | Restoring original appearance");return true;
 }
 bool covered(const morph::Parts& items);
 bool storySkinMode=true;
 void attempt(Entity donor,const morph::Parts& required,Entity& lease,const PedCatalogEntry& row,unsigned look,unsigned* source=nullptr){
     auto p=current();
-    if(!eligible(p)){note("MorphMenu | Personnage féminin à pied requis");return;}
+    if(!eligible(p)){note("MorphMenu | Switch to Lucia and exit your vehicle");return;}
     if(valid(backup)&&(owner!=p||ownerModel!=vh::invoke<uint64_t>(model,p))){
         if(!restore()||current()!=p)return;
     }
@@ -171,17 +171,17 @@ void attempt(Entity donor,const morph::Parts& required,Entity& lease,const PedCa
         const bool first=!valid(backup);
         if(first)backup=vh::invoke<unsigned>(alloc);
         if(!valid(backup)||(first&&!vh::invoke<bool>(appearance,p,backup))){
-            forget();note("MorphMenu | Sauvegarde impossible, essai annulé");
+            forget();note("MorphMenu | Could not back up appearance • Change cancelled");
         }else {
             // Only work on copies. Never submit the donor's full appearance.
             unsigned own=vh::invoke<unsigned>(alloc);
             morph::Plan plan;
-            const char* error="Copie du joueur indisponible";
+            const char* error="Could not read player appearance";
             if(valid(own)){
                 if(vh::invoke<bool>(outfit,p,own)) error=morph::assemble(game,own,src,plan,required,storySkinMode);
                 vh::invoke<void>(release,own);
             }
-            if(!error&&!covered(plan.donor.rest))error="Vêtements incomplets • changement annulé";
+            if(!error&&!covered(plan.donor.rest))error="Missing clothing • Change cancelled";
             traceParts("required",required);
             traceParts("outfit",plan.donor.rest);
             traceParts("player head",plan.original.head);
@@ -198,15 +198,15 @@ void attempt(Entity donor,const morph::Parts& required,Entity& lease,const PedCa
             }else if(loadAndApply(src,p)){
                 if(unchanged(p,plan)){
                     replaceLook(lease);
-                    if(!writeLook(row,look,storySkinMode))note("Lucia Morph | Sauvegarde de la sélection impossible");
-                    note("MorphMenu | Apparence appliquée • R pour restaurer");
+                    if(!writeLook(row,look,storySkinMode))note("Lucia Morph | Could not save your selection");
+                    note("MorphMenu | Look applied • Press R to restore");
                 }else{
-                    note("MorphMenu | Contrôle échoué, retour à l'original");
+                    note("MorphMenu | Verification failed • Restoring original look");
                     restore();
                 }
-            }else {note("MorphMenu | Essai refusé");if(first)forget();}
+            }else {note("MorphMenu | Could not apply this look");if(first)forget();}
         }
-    }else note("MorphMenu | Modèle ou tenue incompatible");
+    }else note("MorphMenu | Incompatible model or outfit");
     if(valid(src)) vh::invoke<void>(release,src);
 }
 DWORD action=0;
@@ -236,11 +236,11 @@ void run(){
     bool ready=getGameVersion()==1794606036u;
     for(auto id:{player,exists,human,male,dead,vehicle,pos,heading,drop,model,alloc,release,outfit,appearance,equip,request,loaded,applyRequest,worn,morph::removeByTag,morph::insertPair,morph::removeById})
         ready=ready&&nativeExists(id);
-    if(!ready){note("MorphMenu | Essai indisponible sur cette version");for(;;)WAIT(1000);}
-    else note("Lucia Morph 0.8.0 | F4 • LB + clic stick droit");
+    if(!ready){note("MorphMenu | Unsupported game or ViceHook version");for(;;)WAIT(1000);}
+    else note("Lucia Morph 0.8.1 | F4 • LB + right stick click");
     for(auto id:{freeModelLook,camPos,camRot,camFov,ratio,moveTo,turn,show,freeze,collision,ignoreEvents,forwardVec})
         view.available=view.available&&nativeExists(id);
-    if(!view.available)note("MorphMenu | Mode automatique sans aperçu");
+    if(!view.available)note("MorphMenu | Auto mode • Preview unavailable");
     loadBanner();
     Selection saved;
     bool pending=readLook(saved);
@@ -269,8 +269,8 @@ void run(){
         if(k=='R'&&(visible||valid(backup))){
             pending=false;selectLook(nullptr,0);
             if(restore()){
-                if(!clearLook())note("Lucia Morph | Impossible d’effacer la sélection");
-                else note("Lucia Morph | Reprise automatique désactivée");
+                if(!clearLook())note("Lucia Morph | Could not clear the saved look");
+                else note("Lucia Morph | Auto-resume disabled");
             }
         }
         if(pending&&!visible&&GetTickCount64()>=nextCheck){
@@ -315,7 +315,7 @@ void run(){
         if(view.ready&&!frame()){discard();view.failed=true;}
         if(k==VK_RETURN){
             view.clicked=GetTickCount64();
-            if(!view.ready)note("MorphMenu | Chargement de la tenue sélectionnée…");
+            if(!view.ready)note("MorphMenu | Loading selected outfit…");
             visible=false;view.commit=true;continue;
         }
         render(tab,sel,variant);

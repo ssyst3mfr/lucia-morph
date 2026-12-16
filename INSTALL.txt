@@ -1,4 +1,4 @@
-Lucia Morph v0.8.0 | syst3m
+Lucia Morph v0.8.1 | syst3m
 https://github.com/ssyst3mfr/lucia-morph
 
 Windows x64, GTA VI story mode 1.0.2.1 (1794606036), working ViceHook runtime.

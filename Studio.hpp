@@ -53,23 +53,23 @@ void render(int tab,int selected,int variant){
         }
     }
     drawRect(x,bottom,w,.042f,smoke);
-    text(storySkinMode?"T    Peau de Lucia":"T    Peau du PNJ",left,bottom+.010f,.016f,white);
+    text(storySkinMode?"T    Lucia's skin":"T    NPC skin",left,bottom+.010f,.016f,white);
     sprintf_s(n,"%d / %d",selected+1,count);
     text(n,right,bottom+.010f,.016f,ash,2);
-    text("← →   Tenue",left,bottom+.054f,.016f,ash);
-    text(layout.azerty?"W / X   Rotation":"Z / X   Rotation",x+w*.5f,bottom+.054f,.016f,ash,1);
-    text("F4 / B   Fermer",right,bottom+.054f,.016f,ash,2);
+    text("← →   Outfit",left,bottom+.054f,.016f,ash);
+    text(layout.azerty?"W / X   Rotate":"Z / X   Rotate",x+w*.5f,bottom+.054f,.016f,ash,1);
+    text("F4 / B   Close",right,bottom+.054f,.016f,ash,2);
     drawRect(left,bottom+.084f,right-left,.001f,line);
-    text("Entrée / A    Appliquer",left,bottom+.098f,.018f,white);
-    text("R / Y    Restaurer",right,bottom+.098f,.017f,ash,2);
+    text("Enter / A    Apply",left,bottom+.098f,.018f,white);
+    text("R / Y    Restore",right,bottom+.098f,.017f,ash,2);
     // Keep the 3D window aligned with the camera projection in Preview.hpp.
     constexpr float px=centerX-.116f,pw=.232f;
     drawRect(px,.151f,pw,.055f,black);
-    text("APERÇU   /   3D",px+.012f,.166f,.019f,white,0,2);
-    text(view.ready?"PRÊT":view.failed?"INDISPONIBLE":"CHARGEMENT",px+pw-.012f,.169f,.014f,ash,2);
+    text("3D PREVIEW",px+.012f,.166f,.019f,white,0,2);
+    text(view.ready?"READY":view.failed?"UNAVAILABLE":"LOADING",px+pw-.012f,.169f,.014f,ash,2);
     if(!view.ready){
         drawRect(px,.206f,pw,.434f,0x090909EC);
-        text(view.failed?"Appliquer sans aperçu":"Préparation du modèle…",centerX,.413f,.018f,ash,1);
+        text(view.failed?"Apply without preview":"Preparing model…",centerX,.413f,.018f,ash,1);
     }
     for(float a:{px,px+pw-.0007f})drawRect(a,.206f,.0007f,.434f,line);
     for(float t:{.206f,.638f})for(float a:{px,px+pw-.016f}){

@@ -110,13 +110,13 @@ bool completeLayers(Game& game,unsigned handle,Split& donor,const Parts& require
 }
 template<class Game>
 const char* assemble(Game& game,unsigned playerCopy,unsigned donorCopy,Plan& plan,const Parts& required={},bool story=false,bool preview=false){
-    if(playerCopy==donorCopy) return "Collections identiques";
-    if(!split(game,playerCopy,plan.original)) return "Tête du joueur non isolée";
-    if(!split(game,donorCopy,plan.donor)) return "Tête du PNJ non isolée";
-    if(!completeLayers(game,donorCopy,plan.donor,required))return "Tenue incomplète • changement annulé";
+    if(playerCopy==donorCopy) return "Duplicate outfit collections";
+    if(!split(game,playerCopy,plan.original)) return "Could not isolate the player's head";
+    if(!split(game,donorCopy,plan.donor)) return "Could not isolate the NPC's head";
+    if(!completeLayers(game,donorCopy,plan.donor,required))return "Incomplete outfit • Change cancelled";
     if(story){
         if(plan.original.head.size()!=1||plan.original.head.front()!=luciaHead)
-            return "Peau test réservée à Lucia";
+            return "Switch to Lucia to use this skin";
         auto& rest=plan.donor.rest;
         const uint32_t cats[]={hash("bodyuppers"),hash("bodylowers"),0x9d283797};
         for(size_t i=0;i<3;i++){
@@ -124,28 +124,28 @@ const char* assemble(Game& game,unsigned playerCopy,unsigned donorCopy,Plan& pla
             auto it=std::find_if(rest.begin(),rest.end(),slot);
             if(it==rest.end()&&i==2)continue;
             if(!slot(storySkin[i])||std::count_if(rest.begin(),rest.end(),slot)!=1)
-                return "Peau incompatible • T pour revenir au PNJ";
+                return "Incompatible skin • Press T to use NPC skin";
             if(*it==storySkin[i])continue;
             plan.removedSkin.push_back(*it);
             game.removeKit(donorCopy,uint32_t(*it));
-            if(!game.insert(donorCopy,storySkin[i]))return "Peau de Lucia refusée";
+            if(!game.insert(donorCopy,storySkin[i]))return "Could not apply Lucia's skin";
             *it=storySkin[i];
         }
         Parts check;
-        if(!game.read(donorCopy,check)||!same(check,rest))return "Tenue incompatible avec la peau";
+        if(!game.read(donorCopy,check)||!same(check,rest))return "Outfit incompatible with this skin";
     }
     plan.changed=except(plan.donor.rest,plan.original.rest);
     if(plan.changed.empty()&&story&&!same(plan.original.rest,plan.donor.rest))
         plan.changed=except(plan.original.rest,plan.donor.rest);
-    if(plan.changed.empty()&&!preview) return "Aucune pièce différente";
+    if(plan.changed.empty()&&!preview) return "Already wearing this outfit";
     plan.expected=plan.donor.rest;
     for(auto p:plan.original.face) {
-        if(!game.insert(donorCopy,p)) return "Pièce du joueur refusée";
+        if(!game.insert(donorCopy,p)) return "Could not apply a player item";
         plan.expected.push_back(p);
     }
     Parts actual;
     if(!game.read(donorCopy,actual)||!same(actual,plan.expected)||!plan.matches(actual,preview))
-        return "Assemblage incomplet";
+        return "Outfit assembly incomplete";
     // The worn outfit may omit the skin kit. Keep all normal checks mandatory
     // and separately track the optional kit for post-apply diagnostics.
     if(plan.original.head.size()==1 && plan.original.head.front()==luciaHead &&
@@ -154,13 +154,13 @@ const char* assemble(Game& game,unsigned playerCopy,unsigned donorCopy,Plan& pla
            return game.category(uint32_t(p))==hash("skintone");
        })){
         game.insert(donorCopy,luciaTone);
-        if(!game.read(donorCopy,actual))return "Lecture de la teinte impossible";
+        if(!game.read(donorCopy,actual))return "Could not read skin tone";
         if(has(actual,luciaTone)){
             plan.extraTone=luciaTone;
             auto tinted=plan.expected;
             tinted.push_back(luciaTone);
-            if(!same(actual,tinted))return "Tenue modifiée par la teinte";
-        }else if(!same(actual,plan.expected))return "Tenue modifiée par la teinte";
+            if(!same(actual,tinted))return "Skin tone changed the outfit";
+        }else if(!same(actual,plan.expected))return "Skin tone changed the outfit";
     }
     return nullptr;
 }

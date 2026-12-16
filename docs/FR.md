@@ -9,17 +9,19 @@
 Ferme le jeu. Ouvre PowerShell **depuis le dossier de ton choix**. Remplace uniquement `D:\VODKA\mods` en fin de commande par le chemin complet du dossier contenant `ViceHook.dll`. Garde les guillemets autour du chemin.
 
 ```powershell
-& ([scriptblock]::Create((Invoke-WebRequest -UseBasicParsing 'https://raw.githubusercontent.com/ssyst3mfr/lucia-morph/v0.8.0/install.ps1').Content)) -ModsDir 'D:\VODKA\mods'
+& ([scriptblock]::Create((Invoke-WebRequest -UseBasicParsing 'https://raw.githubusercontent.com/ssyst3mfr/lucia-morph/v0.8.1/install.ps1').Content)) -ModsDir 'D:\VODKA\mods'
 ```
 
 La commande exécute [ce script](../install.ps1). Il vérifie l’empreinte SHA-256 du ZIP et sauvegarde les deux anciens fichiers s’ils existent. Il préserve les autres mods et ta dernière sélection.
 
-**Installation manuelle** — Télécharge [le ZIP de la release](https://github.com/ssyst3mfr/lucia-morph/releases/download/v0.8.0/LuciaMorph-v0.8.0.zip). Décompresse-le. Copie `MorphMenu.asi` et `LuciaMorph.png` à côté de `ViceHook.dll`. Évite de créer un dossier `mods/mods`. Tu n’as besoin ni de SixNG ni des sources pour jouer.
+**Installation manuelle** — Télécharge [le ZIP de la release](https://github.com/ssyst3mfr/lucia-morph/releases/download/v0.8.1/LuciaMorph-v0.8.1.zip). Décompresse-le. Copie `MorphMenu.asi` et `LuciaMorph.png` à côté de `ViceHook.dll`. Évite de créer un dossier `mods/mods`. Tu n’as besoin ni de SixNG ni des sources pour jouer.
 
 ## Premier essai
 
+Le menu est en anglais par défaut. Les touches suivent toujours le clavier actif, AZERTY ou QWERTY.
+
 1. Passe sur Lucia et sors du véhicule. Ouvre le menu avec **F4** ou **LB + clic du stick droit**.
-2. Dans **Recommandé**, choisis Vicki ou Mandy avec ↑ / ↓. Le catalogue comporte 707 entrées dans six catégories. Certaines sont incompatibles. Les numéros distinguent les modèles qui ont le même intitulé.
+2. Dans **Recommended**, choisis Vicki ou Mandy avec ↑ / ↓. Le catalogue comporte 707 entrées dans six catégories. Certaines sont incompatibles. Les numéros distinguent les modèles qui ont le même intitulé.
 3. Parcours les tenues avec ← / →. Vicki en propose 15 et Mandy 9. À gauche de la première, **Auto** utilise la tenue choisie par le jeu, qui peut varier.
 4. Appuie sur **T** pour comparer la peau de Lucia et celle du PNJ. Le mod reconstruit l’aperçu avec le visage du personnage actif. Selon les pièces, la silhouette, les tatouages et les raccords peuvent changer.
 5. Valide avec **Entrée / A**. La dernière sélection validée est enregistrée dans `LuciaMorph.last`. À la prochaine session, attends quelques secondes à pied avec Lucia. Ouvrir F4 pendant ce délai annule la reprise pour cette session.
@@ -38,7 +40,7 @@ La commande exécute [ce script](../install.ps1). Il vérifie l’empreinte SHA-
 
 ## Dépannage
 
-- **F4 ne répond pas** — Ferme la console ViceHook. Vérifie la version du jeu, le dossier mods et les conflits de touches. Cherche `Lucia Morph 0.8.0` dans `ViceHook.log`.
+- **F4 ne répond pas** — Ferme la console ViceHook. Vérifie la version du jeu, le dossier mods et les conflits de touches. Cherche `Lucia Morph 0.8.1` dans `ViceHook.log`.
 - **Touches inversées** — Utilise Windows + Espace dans le jeu pour choisir la disposition active.
 - **Aperçu masqué** — Le mannequin est dans la scène. Essaie dans une zone dégagée, loin des murs. Entrée permet de tenter l’application directe.
 - **Tenue refusée ou incomplète** — Essaie T, une autre variante ou Auto. Le mod vérifie la présence des vêtements et refuse les combinaisons qu’il ne peut pas valider.
