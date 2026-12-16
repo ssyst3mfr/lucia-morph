@@ -1,0 +1,19 @@
+Lucia Morph v0.8.0 | syst3m
+https://github.com/ssyst3mfr/lucia-morph
+
+Windows x64, GTA VI story mode 1.0.2.1 (1794606036), working ViceHook runtime.
+Close the game. Keep your existing ViceHook.dll. Back up any existing MorphMenu.asi
+and LuciaMorph.png. Copy both files inside mods into the same folder as ViceHook.dll.
+Do not place a second mods folder inside it. Do not rename or duplicate the ASI.
+
+Play as Lucia on foot. Press F4 or LB + right stick click. Choose a model with
+Up/Down and an outfit with Left/Right. Press T to compare skins, Enter/A to apply.
+Q/E (AZERTY A/E) changes tabs. Z/X (AZERTY W/X) rotates the preview.
+R/Y restores your appearance and clears automatic resume. F4/B closes the menu.
+
+If startup fails, check ViceHook.log, game build and ViceHook version. Remove
+LuciaMorph.last with the game closed to reset automatic resume. Remove only
+MorphMenu.asi and LuciaMorph.png to uninstall. Leave ViceHook and other mods intact.
+
+Guide en francais, controls, troubleshooting and support:
+https://github.com/ssyst3mfr/lucia-morph#readme

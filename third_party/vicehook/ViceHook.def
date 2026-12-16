@@ -1,0 +1,34 @@
+; Exports of ViceHook.dll used to make the import library at build time (build.bat).
+LIBRARY ViceHook.dll
+EXPORTS
+    beginMask
+    blockGameInput
+    createTexture
+    drawImage
+    drawImageAdd
+    drawLine
+    drawPoly
+    drawRect
+    drawText
+    drawTextFont
+    endMask
+    getGameBase
+    getGameVersion
+    getHookVersion
+    getPadState
+    keyboardHandlerRegister
+    keyboardHandlerUnregister
+    logLine
+    nativeCall
+    nativeExists
+    nativeInit
+    nativePush64
+    preloadTextures
+    releaseTexture
+    scriptRegister
+    scriptUnregister
+    scriptWait
+    showNotification
+    spawnObject
+    spawnPed
+    spawnVehicle

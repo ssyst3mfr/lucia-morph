@@ -1,0 +1,14 @@
+/build/
+/dist/
+*.bak
+*.last
+*.tmp
+*.log
+*.asi
+*.rpf
+*.dll
+*.zip
+*.obj
+*.pdb
+.vs/
+
