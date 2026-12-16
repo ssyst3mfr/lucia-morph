@@ -6,10 +6,10 @@
 
 ## Installation en une commande
 
-Ferme le jeu. Ouvre PowerShell dans le dossier `mods` qui contient `ViceHook.dll`, puis colle cette ligne.
+Ferme le jeu. Ouvre PowerShell **depuis le dossier de ton choix**. Remplace uniquement `D:\VODKA\mods` en fin de commande par le chemin complet du dossier contenant `ViceHook.dll`. Garde les guillemets autour du chemin.
 
 ```powershell
-& ([scriptblock]::Create((Invoke-WebRequest -UseBasicParsing 'https://raw.githubusercontent.com/ssyst3mfr/lucia-morph/v0.8.0/install.ps1').Content))
+& ([scriptblock]::Create((Invoke-WebRequest -UseBasicParsing 'https://raw.githubusercontent.com/ssyst3mfr/lucia-morph/v0.8.0/install.ps1').Content)) -ModsDir 'D:\VODKA\mods'
 ```
 
 La commande exécute [ce script](../install.ps1). Il vérifie l’empreinte SHA-256 du ZIP et sauvegarde les deux anciens fichiers s’ils existent. Il préserve les autres mods et ta dernière sélection.

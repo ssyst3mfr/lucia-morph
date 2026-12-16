@@ -17,10 +17,10 @@ The game, loader and ViceHook are separate prerequisites. SixNG and development 
 
 ## Install
 
-Close the game. Open the **mods** directory containing `ViceHook.dll` in Explorer. Right-click the background and select **Open in Terminal**, using PowerShell. Run this single line from that directory or its parent.
+Close the game. Open PowerShell **in any directory**. Replace only `D:\VODKA\mods` at the end of the command with the full path to the folder containing `ViceHook.dll`. Keep the quotes around the path.
 
 ```powershell
-& ([scriptblock]::Create((Invoke-WebRequest -UseBasicParsing 'https://raw.githubusercontent.com/ssyst3mfr/lucia-morph/v0.8.0/install.ps1').Content))
+& ([scriptblock]::Create((Invoke-WebRequest -UseBasicParsing 'https://raw.githubusercontent.com/ssyst3mfr/lucia-morph/v0.8.0/install.ps1').Content)) -ModsDir 'D:\VODKA\mods'
 ```
 
 This downloads and runs the [versioned installer](https://github.com/ssyst3mfr/lucia-morph/blob/v0.8.0/install.ps1). It checks the ZIP against an embedded SHA-256 digest and copies two files. Existing copies are backed up in a `LuciaMorph-backup-…` folder with .bak extensions. Your selection, ViceHook and other plugins stay in place.

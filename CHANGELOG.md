@@ -2,7 +2,7 @@
 
 First public release by **syst3m** for GTA VI story mode 1.0.2.1 on Windows x64. The interface is in French.
 
-[Installation and controls](https://github.com/ssyst3mfr/lucia-morph#install) · [Guide en français](https://github.com/ssyst3mfr/lucia-morph/blob/v0.8.0/docs/FR.md)
+[Installation and controls](https://github.com/ssyst3mfr/lucia-morph#install) · [Guide en français](https://github.com/ssyst3mfr/lucia-morph/blob/main/docs/FR.md)
 
 ## What changed
 
@@ -18,10 +18,10 @@ First public release by **syst3m** for GTA VI story mode 1.0.2.1 on Windows x64.
 
 ## Installation
 
-Close the game. With ViceHook already working, open PowerShell in its mods folder and run the following command.
+Close the game. Open PowerShell **in any directory**. Replace only `D:\VODKA\mods` at the end of the command with the full path to the folder containing `ViceHook.dll`. Keep the quotes around the path.
 
 ```powershell
-& ([scriptblock]::Create((Invoke-WebRequest -UseBasicParsing 'https://raw.githubusercontent.com/ssyst3mfr/lucia-morph/v0.8.0/install.ps1').Content))
+& ([scriptblock]::Create((Invoke-WebRequest -UseBasicParsing 'https://raw.githubusercontent.com/ssyst3mfr/lucia-morph/v0.8.0/install.ps1').Content)) -ModsDir 'D:\VODKA\mods'
 ```
 
 Alternatively, download **LuciaMorph-v0.8.0.zip** below and copy the two files from its mods directory next to ViceHook.dll. Keep only one MorphMenu.asi. The .sha256 file contains the archive digest.
