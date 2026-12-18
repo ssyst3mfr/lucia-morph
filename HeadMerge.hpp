@@ -20,6 +20,9 @@ static_assert(hash("bodyuppers")==0x3817131d && hash("bodylowers")==0x44925bfd);
 constexpr uint32_t headTags[]={hash("heads"),0x4bfd27dd};
 constexpr uint32_t detailTags[]={
     hash("head"),hash("eyes"),hash("teeth"),hash("eyecaps"),
+    hash("proxyeyes"),hash("alteyes"),hash("proxyeyecaps"),hash("alteyecaps"),
+    hash("proxyteeth"),hash("altteeth"),hash("proxyeyelashes"),hash("alteyelashes"),
+    0xc9469a2bu,0x670e0ae9u,  // game eyebrow strands and eyebrow colour
     hash("hair"),hash("hairstyles"),hash("haircolor"),hash("haircolour"),
     hash("brows"),hash("eyebrows"),hash("lashes"),hash("eyelashes"),
     hash("browscolor"),hash("lashescolor"),hash("beardcolor"),
@@ -109,12 +112,24 @@ bool completeLayers(Game& game,unsigned handle,Split& donor,const Parts& require
     return game.read(handle,actual)&&same(actual,donor.rest);
 }
 template<class Game>
-const char* assemble(Game& game,unsigned playerCopy,unsigned donorCopy,Plan& plan,const Parts& required={},bool story=false,bool preview=false){
+const char* assemble(Game& game,unsigned playerCopy,unsigned donorCopy,Plan& plan,const Parts& required={},bool story=false,bool preview=false,bool keepBody=false){
     if(playerCopy==donorCopy) return "Duplicate outfit collections";
     if(!split(game,playerCopy,plan.original)) return "Could not isolate the player's head";
     if(!split(game,donorCopy,plan.donor)) return "Could not isolate the NPC's head";
     if(!completeLayers(game,donorCopy,plan.donor,required))return "Incomplete outfit • Change cancelled";
-    if(story){
+    // This donor-only overlay is documented as corrupt outside Darner.
+    // The donor meshes and the rest of the costume remain unchanged.
+    constexpr uint32_t badDonorOverlay=0xbdee046eu;
+    const auto overlay=std::find_if(plan.donor.rest.begin(),plan.donor.rest.end(),
+        [&](Pair item){return uint32_t(item)==badDonorOverlay;});
+    if(overlay!=plan.donor.rest.end()){
+        plan.removedSkin.push_back(*overlay);
+        game.removeKit(donorCopy,badDonorOverlay);
+        plan.donor.rest.erase(overlay);
+        Parts check;
+        if(!game.read(donorCopy,check)||!same(check,plan.donor.rest))return "Could not remove donor color overlay";
+    }
+    if(story&&!keepBody){
         if(plan.original.head.size()!=1||plan.original.head.front()!=luciaHead)
             return "Switch to Lucia to use this skin";
         auto& rest=plan.donor.rest;
@@ -148,7 +163,7 @@ const char* assemble(Game& game,unsigned playerCopy,unsigned donorCopy,Plan& pla
         return "Outfit assembly incomplete";
     // The worn outfit may omit the skin kit. Keep all normal checks mandatory
     // and separately track the optional kit for post-apply diagnostics.
-    if(plan.original.head.size()==1 && plan.original.head.front()==luciaHead &&
+    if((!keepBody||story) && plan.original.head.size()==1 && plan.original.head.front()==luciaHead &&
        game.category(uint32_t(luciaTone))==hash("skintone") &&
        std::none_of(actual.begin(),actual.end(),[&](Pair p){
            return game.category(uint32_t(p))==hash("skintone");

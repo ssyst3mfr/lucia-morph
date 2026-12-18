@@ -4,52 +4,65 @@
 
 <h1 align="center">Keep Lucia’s face. Change her look.</h1>
 
-<p align="center">Try on NPC outfits and body shapes in GTA VI story mode.<br>Rotate the 3D preview, pick a skin tone and wear your last look again next time.</p>
+<p align="center">Wear any NPC’s body and outfit in GTA VI story mode, with Lucia’s head.<br>Preview it on a live mannequin, tune the skin, then build your own outfits piece by piece.</p>
 
 <p align="center">
-  <a href="https://github.com/ssyst3mfr/lucia-morph/releases/download/v0.8.1/LuciaMorph-v0.8.1.zip"><img src="docs/download.svg" width="242" alt="Download Lucia Morph v0.8.1 ZIP"></a>
+  <a href="https://github.com/ssyst3mfr/lucia-morph/releases/download/v0.9.0/LuciaMorph-v0.9.0.zip"><img src="docs/download.svg" width="242" alt="Download Lucia Morph v0.9.0 ZIP"></a>
   <a href="docs/CATALOGUE.md"><img src="docs/browse.svg" width="242" alt="Browse 709 catalogue entries"></a>
 </p>
 
 <p align="center"><b>Windows x64</b> &nbsp; · &nbsp; GTA VI <b>1.0.2.1</b> &nbsp; · &nbsp; <a href="https://github.com/ACDevkit/vicehook">ViceHook</a> required</p>
 
-<p align="center"><a href="docs/FR.md">Français</a> · <a href="#install">Install</a> · <a href="#controls">Controls</a> · <a href="#troubleshooting">Troubleshooting</a> · <a href="https://github.com/ssyst3mfr/lucia-morph/releases/tag/v0.8.1">Release notes</a></p>
+<p align="center"><a href="docs/FR.md">Français</a> · <a href="#install">Install</a> · <a href="#controls">Controls</a> · <a href="#troubleshooting">Troubleshooting</a> · <a href="https://github.com/ssyst3mfr/lucia-morph/releases/tag/v0.9.0">Release notes</a></p>
+
+## What’s new in 0.9.0
+
+- **The NPC’s real body.** Every model now gives Lucia its own silhouette and outfit, read on the exact NPC, while Lucia keeps her head and height. The look survives outfit changes, clothing shops and reloads.
+- **Outfit Maker.** Browse 5,476 clothing items, accessories and beauty options (21,595 colour variants) by section and category. Click an item to try it on the mannequin, pick a colour from the swatches, then press **Apply to Lucia**.
+- **Remove all clothes.** One click removes every garment, including the NPC’s own, so you can start an outfit from a bare body. Head, skin, body shape, hair, makeup and body art stay. **Undo** brings the previous look back.
+- **A new menu.** A cleaner layout with mouse support, a live mannequin on the right, search in English or French, favourites, skin tone sliders and a camera toolbar.
 
 ## Your first look
 
-On foot as Lucia, press **F4** and open **Recommended**. Start with **Vicki** for 15 outfits or **Mandy** for 9. Use the arrows to switch outfits without applying each one. Rotate the model in 45° steps with **Z / X** or **W / X** on AZERTY.
+On foot as Lucia, press **F4**. The menu opens on the left; the mannequin on the right shows what you will get.
 
-![Illustrated menu guide showing Vicki, the outfit selector and the skin toggle](docs/first-look.svg)
+<p align="center">
+  <img src="docs/menu-models.png" width="49%" alt="Lucia Morph menu: model list, outfit selector, skin settings and Apply look">
+  <img src="docs/menu-outfit-maker.png" width="49%" alt="Outfit Maker: sections, categories, item list, colour swatches and Remove all clothes">
+</p>
+<p align="center"><sub>Menu layout. In game, the right half shows the live mannequin.</sub></p>
 
-| What stays | What changes | What comes back |
-| --- | --- | --- |
-| Lucia’s face, hair and makeup stay with your character. | The selected NPC supplies the outfit and body shape. Press **T** to compare Lucia’s skin with the NPC’s. | A confirmed choice returns when you next play as Lucia. Press **R** to restore your original look and clear it. |
+1. Start in **Featured** with **Vicki** (15 outfits) or **Mandy** (9). Use **‹ ›** beside *Outfit 3 of 9* to browse variants.
+2. Under **Skin**, choose **Lucia** for Lucia’s own skin or **NPC** for the donor’s. Drag the sliders to adjust the tone, or turn on **Auto match**.
+3. Press **Apply look**. Your choice comes back automatically next time you play as Lucia. **Restore Lucia** brings back her original look.
+4. Open **Outfit Maker** to change single pieces. **Remove all clothes** gives you a clean base. Items you click only change the mannequin until you press **Apply to Lucia**.
 
-**Want a different style?** Try **Jobs → 028 Club DJ**, **Jobs → 125 Yacht captain** or **Pedestrians → 170 Street artist**. The first number is the row in the menu. Use **Page Up / Down** to jump nine rows at a time.
+**Looking for something specific?** Press **Ctrl + F** and type *DJ*, *police*, *bikini* or *plage*. Search works in English and French. Press **F** or the star to add a model to **Favorites**.
 
 <details>
-<summary><b>Explore all six categories</b> · 709 entries</summary>
+<summary><b>Explore all tabs</b> · 709 entries</summary>
 
-| Category | Rows | Start here |
+| Tab | Rows | Start here |
 | --- | ---: | --- |
-| [Recommended](docs/CATALOGUE.md#recommended) | 2 | Vicki, Mandy |
-| [Pedestrians](docs/CATALOGUE.md#pedestrians) | 186 | Business suit, Mountain biker, Skater |
+| [Featured](docs/CATALOGUE.md#recommended) | 2 | Vicki, Mandy |
+| [City](docs/CATALOGUE.md#pedestrians) | 186 | Business suit, Mountain biker, Skater |
 | [Jobs](docs/CATALOGUE.md#jobs) | 180 | Flight attendant, Beach DJ, Firefighter |
-| [Public Services](docs/CATALOGUE.md#public-services) | 45 | Police officers and patrols |
+| [Services](docs/CATALOGUE.md#public-services) | 45 | Police officers and patrols |
 | [Groups](docs/CATALOGUE.md#groups) | 9 | Cash City, Final Chapter, Guardia |
-| [Missions](docs/CATALOGUE.md#missions) | 287 | Extras, local events and street scenes |
+| [Story](docs/CATALOGUE.md#missions) | 287 | Extras, local events and street scenes |
+| Favorites | — | Models you starred |
 
-**707 entries have numbered outfits.** Motocross and Psychic only offer **Auto**. Some variants look alike, and the game can reject incompatible combinations. [Open the full index](docs/CATALOGUE.md) and use **Ctrl + F** to find a name.
+Some variants look alike, and the game can reject incompatible combinations. [Open the full index](docs/CATALOGUE.md).
 
 </details>
 
 ## Install
 
-You need GTA VI **story mode 1.0.2.1** (build `1794606036`) on Windows x64 and a working [ViceHook](https://github.com/ACDevkit/vicehook) installation. Developed with [VODKA](https://github.com/skuza-oss/vodka). Other game builds are blocked. The ZIP includes the mod and its banner. You only need SixNG to build from source.
+You need GTA VI **story mode 1.0.2.1** (build `1794606036`) on Windows x64 and a working [ViceHook](https://github.com/ACDevkit/vicehook) installation. Developed with [VODKA](https://github.com/skuza-oss/vodka). Other game builds are blocked. [ExtendedShops](https://github.com/iMex6K/ExtendedShops) is optional: when it is installed, its styles appear in Outfit Maker.
 
 ### Download and copy two files
 
-1. Close the game and [download LuciaMorph-v0.8.1.zip](https://github.com/ssyst3mfr/lucia-morph/releases/download/v0.8.1/LuciaMorph-v0.8.1.zip). Choose the release ZIP under **Assets** if you’re on the release page.
+1. Close the game and [download LuciaMorph-v0.9.0.zip](https://github.com/ssyst3mfr/lucia-morph/releases/download/v0.9.0/LuciaMorph-v0.9.0.zip).
 2. Extract it. Copy **`MorphMenu.asi`** and **`LuciaMorph.png`** from inside `mods` into the folder that already contains `ViceHook.dll`. Back up old copies before replacing them.
 3. Launch story mode, switch to Lucia and step outside. Press <kbd>F4</kbd> or hold <kbd>LB</kbd> and click the right stick.
 
@@ -58,10 +71,10 @@ You need GTA VI **story mode 1.0.2.1** (build `1794606036`) on Windows x64 and a
 With the game closed, open PowerShell **in any directory**. Change only the final path to the folder containing `ViceHook.dll`. Keep the quotes.
 
 ```powershell
-& ([scriptblock]::Create((Invoke-WebRequest -UseBasicParsing 'https://raw.githubusercontent.com/ssyst3mfr/lucia-morph/v0.8.1/install.ps1').Content)) -ModsDir 'D:\VODKA\mods'
+& ([scriptblock]::Create((Invoke-WebRequest -UseBasicParsing 'https://raw.githubusercontent.com/ssyst3mfr/lucia-morph/v0.9.0/install.ps1').Content)) -ModsDir 'D:\VODKA\mods'
 ```
 
-The [installer](https://github.com/ssyst3mfr/lucia-morph/blob/v0.8.1/install.ps1) checks the ZIP’s SHA-256 digest and backs up the old plugin and banner before updating. It preserves your saved look, ViceHook and other plugins.
+The [installer](https://github.com/ssyst3mfr/lucia-morph/blob/v0.9.0/install.ps1) checks the ZIP’s SHA-256 digest and backs up the old plugin and banner before updating. It keeps your saved look, ViceHook and other plugins.
 
 <details>
 <summary><b>Check your folder layout and verify the download</b></summary>
@@ -75,72 +88,70 @@ vodka/
     └── LuciaMorph.last      created after the first successful change
 ```
 
-Run `Get-FileHash .\LuciaMorph-v0.8.1.zip -Algorithm SHA256` in the download directory and compare the result with the [published checksum](https://github.com/ssyst3mfr/lucia-morph/releases/download/v0.8.1/LuciaMorph-v0.8.1.zip.sha256). If they differ, download the release again before installing.
+Run `Get-FileHash .\LuciaMorph-v0.9.0.zip -Algorithm SHA256` in the download directory and compare the result with the [published checksum](https://github.com/ssyst3mfr/lucia-morph/releases/download/v0.9.0/LuciaMorph-v0.9.0.zip.sha256). If they differ, download the release again before installing.
 
 </details>
 
 ## Controls
 
+Everything in the menu can be clicked. Drag on the mannequin to move it. Keyboard and controller still work:
+
 | Action | QWERTY | AZERTY | Controller |
 |---|---|---|---|
-| Open | F4 | F4 | LB + right stick click |
-| Close | F4 / Esc | F4 / Esc | B |
-| Change group | Q / E | A / E | LB / RB |
-| Select model | ↑ / ↓ | ↑ / ↓ | D-pad up / down |
-| Change outfit | ← / → | ← / → | D-pad left / right |
-| Jump nine rows | PgUp / PgDn | PgUp / PgDn | — |
-| Rotate preview | Z / X | W / X | X, one direction |
-| Switch skin | T | T | — |
+| Open / close | F4 | F4 | LB + right stick click / B |
+| Change tab | Q / E | A / E | LB / RB |
+| Select model or item | ↑ / ↓ | ↑ / ↓ | D-pad up / down |
+| Change outfit or colour | ← / → | ← / → | D-pad left / right |
+| Jump a page | PgUp / PgDn | PgUp / PgDn | — |
+| Rotate mannequin | Z / X | W / X | — |
+| Search | Ctrl + F | Ctrl + F | — |
+| Favorite | F | F | — |
+| Switch skin base | T | T | — |
 | Apply | Enter | Enter | A |
-| Restore and forget | R | R | Y in menu |
+| Back to models (Outfit Maker) | Backspace | Backspace | B |
 
-The keyboard hints follow the foreground window’s Windows input layout. Switch with **Win + Space**. Physical key positions stay the same between QWERTY and AZERTY.
-
-<details>
-<summary><b>Show keyboard positions</b> · QWERTY and AZERTY</summary>
-
-![Keyboard positions for QWERTY and AZERTY](docs/keys.svg)
-
-</details>
+Keyboard hints follow the foreground window’s Windows input layout. Switch with **Win + Space**.
 
 ## Troubleshooting
 
 <details>
 <summary><b>F4 does nothing or the banner is missing</b></summary>
 
-Close the ViceHook console. Check for nested mods folders, duplicate ASIs, or another mod using F4. If you also use Leonida Undead, assign it a different menu key. Check `ViceHook.log` for `Lucia Morph 0.8.1`. Verify the game build and that ViceHook supports overlay textures, gamepad input and spawning. Keep `LuciaMorph.png` beside the ASI or you’ll see a text title.
+Close the ViceHook console. Check for nested mods folders, duplicate ASIs, or another mod using F4. Look in `ViceHook.log` for `Lucia Morph 0.9.0`. Check the game build and that ViceHook supports overlay textures, gamepad input and spawning. Keep `LuciaMorph.png` beside the ASI, or you’ll see a text title.
 
 </details>
 
 <details>
-<summary><b>The preview is hidden, the outfit is refused or the skin looks wrong</b></summary>
+<summary><b>The mannequin is hidden, the outfit is refused or the body looks wrong</b></summary>
 
-The temporary actor stands in the game world. Move into daylight and turn away from walls. If the preview fails, **Enter** can attempt a direct application. The mod checks for required clothing and attempts to restore your look if verification fails.
+The mannequin stands at a fixed spot, and the menu sets the time to noon while it is open. Time, date and pause come back when you close it. If a model fails to load, the mannequin shows its outfit without the NPC’s body profile, and `ViceHook.log` says so. The mod checks every change and restores your previous look if the game refuses it.
 
-**Lucia’s skin** replaces compatible body skin pieces. **NPC skin** keeps the donor pieces. Switch with **T** to compare seams, proportions and tattoos. Press **←** on outfit 01 to try **Auto**, which uses the game’s default spawn choice and can vary between sessions.
+**Lucia** skin keeps Lucia’s own skin; **NPC** keeps the donor’s. Compare both for seams and tattoos.
 
 </details>
 
 <details>
 <summary><b>My selection disappeared or I want to reset it</b></summary>
 
-Apply a numbered outfit and wait for confirmation. On the next launch, let Lucia stand on foot for about four seconds before opening the menu. Opening it early skips automatic application for that session. The mods folder must be writable. The last look is shared across saves in that installation.
+Apply a look and wait for confirmation. On the next launch, let Lucia stand on foot for a few seconds before opening the menu. The mods folder must be writable. The last look is shared across saves in that installation.
 
-To reset, press **R** or **Y** in the menu. If the game won’t start, close it and move `LuciaMorph.last` out of the mods folder. Move `MorphMenu.asi` out too if the problem persists.
+To reset, press **Restore Lucia**. If the game won’t start, close it and move `LuciaMorph.last` out of the mods folder. If the problem persists, move `MorphMenu.asi` out too.
 
 </details>
 
 <details>
 <summary><b>Update, roll back or uninstall</b></summary>
 
-Use the installer from the new release with the game closed to update. To roll back, restore the previous two files from the `LuciaMorph-backup-…` folder and remove their `.bak` extensions. To uninstall, press **R**, close the game and remove only `MorphMenu.asi`, `LuciaMorph.png` and any remaining `LuciaMorph.last`. Keep shared dependencies.
+To update, run the installer from the new release with the game closed. To roll back, restore the previous two files from the `LuciaMorph-backup-…` folder and remove their `.bak` extensions. To uninstall, press **Restore Lucia**, close the game and remove only `MorphMenu.asi`, `LuciaMorph.png` and any `LuciaMorph.last*` files. Keep shared dependencies.
 
 </details>
 
-[Report a problem](https://github.com/ssyst3mfr/lucia-morph/issues/new) with your game build, keyboard layout, category, row number, outfit, skin mode and relevant lines from `ViceHook.log`. Remove personal paths first.
+[Report a problem](https://github.com/ssyst3mfr/lucia-morph/issues/new) with your game build, keyboard layout, model, outfit, skin mode and the relevant lines from `ViceHook.log`. Remove personal paths first.
 
-## Development
+## Development and credits
 
-[Build and test](docs/BUILD.md) · [Changelog](CHANGELOG.md) · [MIT license](LICENSE) · [Credits and dependencies](NOTICE.md)
+[Build and test](docs/BUILD.md) · [Changelog](CHANGELOG.md) · [GPL-3.0-or-later](LICENSE) · [Credits and dependencies](NOTICE.md)
 
-<sub>Made by <a href="https://github.com/ssyst3mfr">syst3m</a> for single-player use. Independent fan project, unaffiliated with Rockstar Games or Take-Two Interactive. The cover is AI-generated artwork and the menu guide is a diagram. In-game results depend on the selected model.</sub>
+Body-control layout, preview posing and skin measurements: **KLVS and Z-ROX**, through the ModMee Character Editor (GPL-3.0-or-later). Clothing catalogue: Kerosene (MIT), via VISE. Thanks to ViceHook, VISE, SixNG and MinHook.
+
+<sub>Made by <a href="https://github.com/ssyst3mfr">syst3m</a> for single-player use. Independent fan project, unaffiliated with Rockstar Games or Take-Two Interactive. The cover is AI-generated artwork. The menu images are rendered from the mod’s own drawing code with a placeholder mannequin. In-game results depend on the selected model.</sub>

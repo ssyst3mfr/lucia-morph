@@ -2,7 +2,7 @@
 
 [← Overview](../README.md) · [Guide français](FR.md) · [Controls](../README.md#controls)
 
-**709 entries in menu order** · v0.8.1 · English in-game names
+**709 entries in menu order** · v0.9.0 · English in-game names
 
 Use **Ctrl + F** to find a name. Switch to its group with **Q / E** (AZERTY **A / E**) or **LB / RB**. The first column is the three-digit row on the left of the menu. Page Up and Page Down move nine rows at a time.
 

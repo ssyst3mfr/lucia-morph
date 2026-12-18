@@ -46,6 +46,27 @@ inline void checks(){
         assert(!p.matches({upper,lower},true));
     }
     puts("PASS: preview, both skins, unchanged outfit and missing face");
+    for(bool filter:{false,true}){
+        Sample api{};
+        api.filter=filter;
+        const auto hair=sample(hash("hair"),0), brow=sample(hash("brows"),0);
+        const auto upper=sample(hash("bodyuppers"),0), lower=sample(hash("bodylowers"),0);
+        api.rows[0]={luciaHead,hair,brow,sample(hash("bodyuppers"),1)};
+        api.rows[1]={sample(hash("heads"),0),upper,lower};
+        auto normal=api;
+        Plan applyPlan;
+        assert(!assemble(normal,0,1,applyPlan));
+        assert(has(normal.rows[1],hair));
+        Plan previewPlan;
+        assert(!assemble(api,0,1,previewPlan,{},false,true));
+        assert(previewWithClearFace(api,1,previewPlan));
+        assert(!has(api.rows[1],hair)&&includes(api.rows[1],{luciaHead,brow,upper,lower}));
+        assert(api.insert(1,previewBun));
+        const auto withBun=api.rows[1]; Parts onlyFace;
+        assert(stripPreviewHair(api,1,withBun,onlyFace));
+        assert(same(except(withBun,onlyFace),{previewBun}));
+    }
+    puts("PASS preview scalp hair removal preserves the face, outfit and applied hairstyle");
     {
         Sample test{};
         Pair upper=0x44e21c900e906361ull,lower=0x44e21c90322b75c7ull;
@@ -60,6 +81,17 @@ inline void checks(){
         test.rows[1].push_back(upper);
         assert(!result.matches(test.rows[1]));
         puts("PASS: optional story skin, donor layers and presets, stale body rejected");
+    }
+    {
+        Sample api{};
+        const Pair upper=0x44e21c90806b7d17ull,lower=0x44e21c902d338191ull;
+        api.rows[0]={luciaHead,storySkin[0],storySkin[1]};
+        api.rows[1]={sample(hash("heads"),0),upper,lower};
+        Plan result;
+        assert(!assemble(api,0,1,result,{},true,true,true));
+        assert(includes(api.rows[1],{luciaHead,upper,lower,luciaTone}));
+        assert(!has(api.rows[1],storySkin[0])&&!has(api.rows[1],storySkin[1]));
+        puts("PASS Mandy body meshes survive initial apply with Lucia tone");
     }
     assert(lookup(uint32_t(luciaTone))==hash("skintone"));
     for(bool existing:{false,true}){

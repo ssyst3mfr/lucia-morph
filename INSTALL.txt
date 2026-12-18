@@ -1,4 +1,4 @@
-Lucia Morph v0.8.1 | syst3m
+Lucia Morph v0.9.0 | syst3m
 https://github.com/ssyst3mfr/lucia-morph
 
 Windows x64, GTA VI story mode 1.0.2.1 (1794606036), working ViceHook runtime.
@@ -6,14 +6,18 @@ Close the game. Keep your existing ViceHook.dll. Back up any existing MorphMenu.
 and LuciaMorph.png. Copy both files inside mods into the same folder as ViceHook.dll.
 Do not place a second mods folder inside it. Do not rename or duplicate the ASI.
 
-Play as Lucia on foot. Press F4 or LB + right stick click. Choose a model with
-Up/Down and an outfit with Left/Right. Press T to compare skins, Enter/A to apply.
-Q/E (AZERTY A/E) changes tabs. Z/X (AZERTY W/X) rotates the preview.
-R/Y restores your appearance and clears automatic resume. F4/B closes the menu.
+Play as Lucia on foot. Press F4 or LB + right stick click. The menu works with the
+mouse: pick a model, an outfit and a skin base, then press Apply look. Outfit Maker
+changes single pieces; Remove all clothes starts from a bare body and Undo goes back.
+Keyboard: Q/E (AZERTY A/E) tabs, Up/Down select, Left/Right outfit or colour,
+Z/X (AZERTY W/X) turn, Ctrl+F search, F favorite, Enter apply, F4 close.
+Restore Lucia in the menu restores your appearance and clears automatic resume.
 
 If startup fails, check ViceHook.log, game build and ViceHook version. Remove
 LuciaMorph.last with the game closed to reset automatic resume. Remove only
-MorphMenu.asi and LuciaMorph.png to uninstall. Leave ViceHook and other mods intact.
+MorphMenu.asi, LuciaMorph.png and LuciaMorph.last* files to uninstall.
 
-Guide en francais, controls, troubleshooting and support:
-https://github.com/ssyst3mfr/lucia-morph#readme
+Licence: GPL-3.0-or-later (LICENSE). Credits: KLVS and Z-ROX, ModMee, VISE, Kerosene,
+ViceHook, MinHook (NOTICE.md and the notice files in this archive). Full source code:
+https://github.com/ssyst3mfr/lucia-morph/tree/v0.9.0
+Guide en francais: https://github.com/ssyst3mfr/lucia-morph/blob/v0.9.0/docs/FR.md

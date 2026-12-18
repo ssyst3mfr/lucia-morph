@@ -13,8 +13,11 @@ foreach($file in 'LICENSE','NOTICE.md','INSTALL.txt'){
 Copy-Item "$root\third_party\vicehook\LICENSE" "$stage\LICENSE-ViceHook.txt"
 Copy-Item "$root\third_party\vise\LICENSE" "$stage\LICENSE-VISE.txt"
 Copy-Item "$root\third_party\vise\LICENSE-Kerosene" "$stage\LICENSE-Kerosene.txt"
-$zip=Join-Path $dist 'LuciaMorph-v0.8.1.zip'
+Copy-Item "$root\third_party\modmee\NOTICE-Z-ROX.md" "$stage\NOTICE-Z-ROX.md"
+Copy-Item "$root\third_party\modmee\NOTICE.md" "$stage\NOTICE-ModMee.md"
+Copy-Item "$root\third_party\minhook\LICENSE.txt" "$stage\LICENSE-MinHook.txt"
+$zip=Join-Path $dist 'LuciaMorph-v0.9.0.zip'
 Compress-Archive -Path "$stage\*" -DestinationPath $zip -Force
 $hash=(Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash
-"$hash  LuciaMorph-v0.8.1.zip" | Set-Content "$zip.sha256" -Encoding ASCII
+"$hash  LuciaMorph-v0.9.0.zip" | Set-Content "$zip.sha256" -Encoding ASCII
 Write-Output $hash

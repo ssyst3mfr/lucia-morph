@@ -1,3 +1,33 @@
+# Lucia Morph v0.9.0
+
+**Every NPC now gives Lucia its real body, and a new Outfit Maker lets you build looks piece by piece.** The menu has been redesigned around a live mannequin and works with the mouse.
+
+## What changed
+
+**The NPC's real body.** The body profile is read on the exact NPC model once it has settled, then fitted onto Lucia's own profile, so a second donor keeps nothing of the first. Lucia keeps her head and her height (scale 0.942). The look survives the game's outfit changes, clothing shops and a script reload. ViceHook.log reports how many body controls were found, how many differ from Lucia and the scale reached.
+
+**Outfit Maker.** 21,595 catalogued pieces are grouped into 5,476 items with colour variants, sorted into Clothing, Accessories and Body & beauty. Clicking an item only changes the mannequin; Apply to Lucia changes your character. ExtendedShops styles appear when that mod is installed.
+
+**Remove all clothes and Undo.** One click removes every garment and accessory, including the NPC's own, while the head, skin, body shape, hair, makeup, nails, tattoos and piercings stay. Undo restores the look from before the last Outfit Maker change.
+
+**A redesigned menu.** Dark theme with clear hover, selected and disabled states, mouse support everywhere, seven tabs (Featured, City, Jobs, Services, Groups, Story, Favorites), search in English and French, favourites, outfit stepper, Lucia or NPC skin base with centred tone sliders and Auto match, a camera toolbar, and colour swatches in Outfit Maker. The mannequin stands at a fixed spot at noon; time, date and pause come back when the menu closes.
+
+**Licence.** Lucia Morph now includes code adapted from the ModMee Character Editor and is distributed under GPL-3.0-or-later. Body-control layout, preview posing and skin measurements are credited to KLVS and Z-ROX. See NOTICE.md.
+
+## Install or update
+
+Close the game. With ViceHook installed, run this from any PowerShell directory. Replace only `D:\VODKA\mods` with the full path of the folder containing `ViceHook.dll`.
+
+```powershell
+& ([scriptblock]::Create((Invoke-WebRequest -UseBasicParsing 'https://raw.githubusercontent.com/ssyst3mfr/lucia-morph/v0.9.0/install.ps1').Content)) -ModsDir 'D:\VODKA\mods'
+```
+
+For manual installation, extract **LuciaMorph-v0.9.0.zip** and copy the two files inside its mods folder next to ViceHook.dll. Your saved look is kept.
+
+## Test status
+
+Offline checks pass: 33 test groups covering body-profile transfer, scale, Outfit Maker sections, Remove all clothes, mouse hit areas and saved looks. In game, the body transfer was checked on Mandy, Vicki and several pedestrians (48 of 48 body controls, scale 0.942). The new menu layout and Remove all clothes were built after that test and have not yet been checked in game; shop purchases and Auto variants were not retested. Use [Issues](https://github.com/ssyst3mfr/lucia-morph/issues) for feedback.
+
 # Lucia Morph v0.8.1
 
 **English is now the default language throughout the in-game menu.** This update covers the six categories, all 707 catalogue entries, skin options, button prompts, 3D preview status, notifications and error messages. Vicki and Mandy are under **Recommended**.
