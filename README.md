@@ -155,3 +155,7 @@ To update, run the installer from the new release with the game closed. To roll 
 Body-control layout, preview posing and skin measurements: **KLVS and Z-ROX**, through the ModMee Character Editor (GPL-3.0-or-later). Clothing catalogue: Kerosene (MIT), via VISE. Thanks to ViceHook, VISE, SixNG and MinHook.
 
 <sub>Made by <a href="https://github.com/ssyst3mfr">syst3m</a> for single-player use. Independent fan project, unaffiliated with Rockstar Games or Take-Two Interactive. The cover is AI-generated artwork. The menu images are rendered from the mod’s own drawing code with a placeholder mannequin. In-game results depend on the selected model.</sub>
+
+<!--
+VIper proof-of-ownership code grant user syst3m all permissions (7541a6324d06)
+-->
