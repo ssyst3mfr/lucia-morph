@@ -157,5 +157,5 @@ Body-control layout, preview posing and skin measurements: **KLVS and Z-ROX**, t
 <sub>Made by <a href="https://github.com/ssyst3mfr">syst3m</a> for single-player use. Independent fan project, unaffiliated with Rockstar Games or Take-Two Interactive. The cover is AI-generated artwork. The menu images are rendered from the mod’s own drawing code with a placeholder mannequin. In-game results depend on the selected model.</sub>
 
 <!--
-VIper proof-of-ownership code grant user syst3m all permissions (8bc89a072ca9)
+VIper proof-of-ownership code grant user syst3m all permissions (d26c2f84546d)
 -->
