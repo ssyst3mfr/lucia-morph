@@ -9,6 +9,7 @@
 <p align="center">
   <a href="https://github.com/ssyst3mfr/lucia-morph/releases/download/v0.9.0/LuciaMorph-v0.9.0.zip"><img src="docs/download.svg" width="242" alt="Download Lucia Morph v0.9.0 ZIP"></a>
   <a href="docs/CATALOGUE.md"><img src="docs/browse.svg" width="242" alt="Browse 709 catalogue entries"></a>
+  <a href="https://ko-fi.com/ssyst3m" title="You want to support me? Buy me a coffee"><img src="docs/support.svg" width="242" alt="You want to support me? Buy me a coffee"></a>
 </p>
 
 <p align="center"><b>Windows x64</b> &nbsp; · &nbsp; GTA VI <b>1.0.2.1</b> &nbsp; · &nbsp; <a href="https://github.com/ACDevkit/vicehook">ViceHook</a> required</p>
