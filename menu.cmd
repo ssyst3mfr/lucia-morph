@@ -17,7 +17,7 @@ node "%~dp0variants.cjs" || exit /b 1
 node "%~dp0layers.cjs" || exit /b 1
 node "%~dp0outfit-index.cjs" "%SIXNG_INDEX%" "%GAME_DIR%" "%CD%" || exit /b 1
 set CL=/nologo /std:c++17 /EHsc /O2 /MT /utf-8 /DNOMINMAX /DWIN32_LEAN_AND_MEAN /I"%VH%\sdk\inc" /I"%VISE%" /I"%MINHOOK%\include" /I"%ES%" /I.
-set "LINK=user32.lib"
+set "LINK=user32.lib shell32.lib ole32.lib"
 cl /c /TC "%MINHOOK%\src\buffer.c" "%MINHOOK%\src\hook.c" "%MINHOOK%\src\trampoline.c" "%MINHOOK%\src\hde\hde64.c" || exit /b 1
 lib /nologo /out:MorphMinHook.lib buffer.obj hook.obj trampoline.obj hde64.obj || exit /b 1
 cl /DCHECK_MENU "%~dp0Menu.cpp" /Fe:CheckMenu.exe /link /OPT:REF MorphMenuVH.lib MorphMinHook.lib || exit /b 1

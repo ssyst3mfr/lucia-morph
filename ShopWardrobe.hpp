@@ -290,7 +290,11 @@ void tick(){
     const auto now=GetTickCount64();
     if(now<state.nextCheck)return;
     state.nextCheck=now+90;
-    if(current()!=state.player||!live(state.player)||vh::invoke<uint64_t>(model,state.player)!=ownerModel){reset();return;}
+    if(!live(state.player)||vh::invoke<uint64_t>(model,state.player)!=ownerModel){reset();return;}
+    if(current()!=state.player){  // Lucia left to the game after a switch: keep only her body size
+        if(state.actor&&eligible(state.player))bodyShape::holdSize(state.actor,state.appliedSize);
+        return;
+    }
     if(eligible(state.player))bodyShape::holdSize(state.actor,state.appliedSize);
     unsigned char look[12]{};
     if(state.observing&&dressObserver::receive(state.sequence,look)){

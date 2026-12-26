@@ -7,16 +7,21 @@
 <p align="center">Wear any NPC’s body and outfit in GTA VI story mode, with Lucia’s head.<br>Preview it on a live mannequin, tune the skin, then build your own outfits piece by piece.</p>
 
 <p align="center">
-  <a href="https://github.com/ssyst3mfr/lucia-morph/releases/download/v0.9.0/LuciaMorph-v0.9.0.zip"><img src="docs/download.svg" width="242" alt="Download Lucia Morph v0.9.0 ZIP"></a>
+  <a href="https://github.com/ssyst3mfr/lucia-morph/releases/download/v0.9.1/LuciaMorph-v0.9.1.zip"><img src="docs/download.svg" width="242" alt="Download Lucia Morph v0.9.1 ZIP"></a>
   <a href="docs/CATALOGUE.md"><img src="docs/browse.svg" width="242" alt="Browse 709 catalogue entries"></a>
   <a href="https://ko-fi.com/ssyst3m" title="You want to support me? Buy me a coffee"><img src="docs/support.svg" width="242" alt="You want to support me? Buy me a coffee"></a>
 </p>
 
 <p align="center"><b>Windows x64</b> &nbsp; · &nbsp; GTA VI <b>1.0.2.1</b> &nbsp; · &nbsp; <a href="https://github.com/ACDevkit/vicehook">ViceHook</a> required</p>
 
-<p align="center"><a href="docs/FR.md">Français</a> · <a href="#install">Install</a> · <a href="#controls">Controls</a> · <a href="#troubleshooting">Troubleshooting</a> · <a href="https://github.com/ssyst3mfr/lucia-morph/releases/tag/v0.9.0">Release notes</a></p>
+<p align="center"><a href="docs/FR.md">Français</a> · <a href="#install">Install</a> · <a href="#controls">Controls</a> · <a href="#troubleshooting">Troubleshooting</a> · <a href="https://github.com/ssyst3mfr/lucia-morph/releases/tag/v0.9.1">Release notes</a></p>
 
-## What’s new in 0.9.0
+## What’s new in 0.9.1
+
+- **Repair for an invisible Lucia.** If a save loads her without a head, the mod gives her own head and body back and keeps the clothes she still wears. **Restore Lucia** does the same on demand.
+- **Her look follows her.** When you play as Jason and Lucia joins you, or when you switch back to her, the mod puts back the last look you applied if the game removed it.
+
+Version 0.9.0 brought:
 
 - **The NPC’s real body.** Every model now gives Lucia its own silhouette and outfit, read on the exact NPC, while Lucia keeps her head and height. The look survives outfit changes, clothing shops and reloads.
 - **Outfit Maker.** Browse 5,476 clothing items, accessories and beauty options (21,595 colour variants) by section and category. Click an item to try it on the mannequin, pick a colour from the swatches, then press **Apply to Lucia**.
@@ -63,7 +68,7 @@ You need GTA VI **story mode 1.0.2.1** (build `1794606036`) on Windows x64 and a
 
 ### Download and copy two files
 
-1. Close the game and [download LuciaMorph-v0.9.0.zip](https://github.com/ssyst3mfr/lucia-morph/releases/download/v0.9.0/LuciaMorph-v0.9.0.zip).
+1. Close the game and [download LuciaMorph-v0.9.1.zip](https://github.com/ssyst3mfr/lucia-morph/releases/download/v0.9.1/LuciaMorph-v0.9.1.zip).
 2. Extract it. Copy **`MorphMenu.asi`** and **`LuciaMorph.png`** from inside `mods` into the folder that already contains `ViceHook.dll`. Back up old copies before replacing them.
 3. Launch story mode, switch to Lucia and step outside. Press <kbd>F4</kbd> or hold <kbd>LB</kbd> and click the right stick.
 
@@ -72,10 +77,10 @@ You need GTA VI **story mode 1.0.2.1** (build `1794606036`) on Windows x64 and a
 With the game closed, open PowerShell **in any directory**. Change only the final path to the folder containing `ViceHook.dll`. Keep the quotes.
 
 ```powershell
-& ([scriptblock]::Create((Invoke-WebRequest -UseBasicParsing 'https://raw.githubusercontent.com/ssyst3mfr/lucia-morph/v0.9.0/install.ps1').Content)) -ModsDir 'D:\VODKA\mods'
+& ([scriptblock]::Create((Invoke-WebRequest -UseBasicParsing 'https://raw.githubusercontent.com/ssyst3mfr/lucia-morph/v0.9.1/install.ps1').Content)) -ModsDir 'D:\VODKA\mods'
 ```
 
-The [installer](https://github.com/ssyst3mfr/lucia-morph/blob/v0.9.0/install.ps1) checks the ZIP’s SHA-256 digest and backs up the old plugin and banner before updating. It keeps your saved look, ViceHook and other plugins.
+The [installer](https://github.com/ssyst3mfr/lucia-morph/blob/v0.9.1/install.ps1) checks the ZIP’s SHA-256 digest and backs up the old plugin and banner before updating. It keeps your saved look, ViceHook and other plugins.
 
 <details>
 <summary><b>Check your folder layout and verify the download</b></summary>
@@ -89,7 +94,7 @@ vodka/
     └── LuciaMorph.last      created after the first successful change
 ```
 
-Run `Get-FileHash .\LuciaMorph-v0.9.0.zip -Algorithm SHA256` in the download directory and compare the result with the [published checksum](https://github.com/ssyst3mfr/lucia-morph/releases/download/v0.9.0/LuciaMorph-v0.9.0.zip.sha256). If they differ, download the release again before installing.
+Run `Get-FileHash .\LuciaMorph-v0.9.1.zip -Algorithm SHA256` in the download directory and compare the result with the [published checksum](https://github.com/ssyst3mfr/lucia-morph/releases/download/v0.9.1/LuciaMorph-v0.9.1.zip.sha256). If they differ, download the release again before installing.
 
 </details>
 
@@ -118,7 +123,7 @@ Keyboard hints follow the foreground window’s Windows input layout. Switch wit
 <details>
 <summary><b>F4 does nothing or the banner is missing</b></summary>
 
-Close the ViceHook console. Check for nested mods folders, duplicate ASIs, or another mod using F4. Look in `ViceHook.log` for `Lucia Morph 0.9.0`. Check the game build and that ViceHook supports overlay textures, gamepad input and spawning. Keep `LuciaMorph.png` beside the ASI, or you’ll see a text title.
+Close the ViceHook console. Check for nested mods folders, duplicate ASIs, or another mod using F4. Look in `ViceHook.log` for `Lucia Morph 0.9.1`. Check the game build and that ViceHook supports overlay textures, gamepad input and spawning. Keep `LuciaMorph.png` beside the ASI, or you’ll see a text title.
 
 </details>
 
@@ -141,9 +146,23 @@ To reset, press **Restore Lucia**. If the game won’t start, close it and move 
 </details>
 
 <details>
+<summary><b>Lucia is invisible, or has no head or body</b></summary>
+
+The save probably kept a look from a mod that is no longer installed, so the game loads Lucia without the parts it can’t find. This can come from any mod that changes characters.
+
+1. Install Lucia Morph 0.9.1 or later and load the save.
+2. Stand on foot as Lucia and wait about ten seconds. If her head is missing, the mod puts back only the missing parts and says so on screen.
+3. If nothing happens, press **F4**, then **Restore Lucia**.
+4. Once she looks right, save to a **new slot** and keep the old one.
+
+If that fails, load a save made before you installed the other mod. Lucia Morph never changes Jason, so it can’t repair him. This repair has only been checked offline: please [report](https://github.com/ssyst3mfr/lucia-morph/issues/new) how it goes, with the `repair` lines from `ViceHook.log`.
+
+</details>
+
+<details>
 <summary><b>Update, roll back or uninstall</b></summary>
 
-To update, run the installer from the new release with the game closed. To roll back, restore the previous two files from the `LuciaMorph-backup-…` folder and remove their `.bak` extensions. To uninstall, press **Restore Lucia**, close the game and remove only `MorphMenu.asi`, `LuciaMorph.png` and any `LuciaMorph.last*` files. Keep shared dependencies.
+To update, run the installer from the new release with the game closed. To roll back, restore the previous two files from the `LuciaMorph-backup-…` folder and remove their `.bak` extensions. To uninstall, press **Restore Lucia**, then **save your game** before closing it: the save keeps the look Lucia wears at that moment. Then close the game and remove only `MorphMenu.asi`, `LuciaMorph.png` and any `LuciaMorph.last*` files. Keep shared dependencies.
 
 </details>
 

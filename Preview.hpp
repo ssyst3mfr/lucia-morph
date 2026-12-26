@@ -455,32 +455,32 @@ bool prepare(const PedCatalogEntry& row,unsigned look,unsigned serial){
 }
 // Keep the tested automatic path if a model does not support a preview.
 void directApply(const PedCatalogEntry& row,unsigned look){
-    auto p=current();
+    auto p=subject();
     if(!eligible(p)){note("MorphMenu | Switch to Lucia and exit your vehicle");return;}
     auto q=vh::invoke<Vector3>(pos,p,false); q.z-=3;
     Entity e{};
-    if(!spawnPed(row.model_hash64,q,0.f,&e)||!live(e)||e==current()){
+    if(!spawnPed(row.model_hash64,q,0.f,&e)||!live(e)||e==current()||e==p){
         note("MorphMenu | Model unavailable");return;
     }
     if(nativeExists(show)) vh::invoke<void>(show,e,false);
     if(nativeExists(freeze)) vh::invoke<void>(freeze,e,true);
     for(int i=0;i<(look?1:6);i++) WAIT(0);
-    bool ok=current()==p&&live(e)&&e!=p&&vh::invoke<uint64_t>(model,e)==row.model_hash64;
+    bool ok=subject()==p&&live(e)&&e!=p&&vh::invoke<uint64_t>(model,e)==row.model_hash64;
     Entity lease{};
     if(ok&&look){
         ok=streamLook(row.model_hash64,look,lease);
         auto until=GetTickCount64()+8000;
         while(ok&&!vh::invoke<bool>(loaded,lease)){
             WAIT(0);
-            ok=GetTickCount64()<until&&current()==p&&live(e);
+            ok=GetTickCount64()<until&&subject()==p&&live(e);
         }
         if(ok)ok=vh::invoke<bool>(applyRequest,e,lease,false);
         if(ok)for(int i=0;i<3;i++)WAIT(0);
     }
-    if(ok&&current()==p&&live(e)&&e!=p) attempt(e,requiredLayers(row,look),lease,row,look);
+    if(ok&&subject()==p&&live(e)&&e!=p) attempt(e,requiredLayers(row,look),lease,row,look);
     else note("MorphMenu | Outfit unavailable • Press ← on outfit 01 to try Auto");
     if(lease.valid())vh::invoke<void>(freeModelLook,lease);
-    if(live(e)&&e!=current()) vh::invoke<void>(drop,reinterpret_cast<uint64_t>(&e));
+    if(live(e)&&e!=current()&&e!=p) vh::invoke<void>(drop,reinterpret_cast<uint64_t>(&e));
 }
 void worker(){
     for(;;){
@@ -488,7 +488,7 @@ void worker(){
         if(view.commit){
             previewPose::stop();
             view.busy=true;view.commit=false;
-            if(view.ready&&dummy()&&current()==view.viewer){
+            if(view.ready&&dummy()&&current()==view.viewer&&!live(g_dressTarget)){
                 vh::invoke<void>(show,view.actor,false);
                 attempt(view.actor,view.required,view.lease,*view.row,view.look,&view.source,&view.sourceShape);
             }else if(view.row){
@@ -497,7 +497,7 @@ void worker(){
                 directApply(*view.row,view.look);
             }
             char msg[100];sprintf_s(msg,"MorphMenu | validation to completion %llu ms",GetTickCount64()-view.clicked);logLine(msg);
-            discard();selectLook(nullptr,0);view.busy=false;continue;
+            g_dressTarget={};discard();selectLook(nullptr,0);view.busy=false;continue;
         }
         if(outfitMaker::sceneStep())continue;
         if(!view.ready&&view.actor.valid()&&(!visible||!view.row||!view.reusable)) discard();

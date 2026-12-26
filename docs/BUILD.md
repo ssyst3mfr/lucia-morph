@@ -15,7 +15,7 @@ if ($LASTEXITCODE) { throw 'Build failed' }
 ```
 
 1. kit-index.cjs reads the wardrobe metadata in packs.rpf and resolves inherited categories. variants.cjs indexes outfit IDs. layers.cjs follows included garments to restore missing clothing layers. outfit-index.cjs builds the Outfit Maker item and donor tables. Generated numeric tables stay in build/.
-2. MSVC builds MinHook, then CheckMenu.exe and runs it against disposable collections. The checks cover repeated applications, head preservation, story and NPC skin previews, clothing layers, rejected changes, input mappings, unique labels, preference round trips, body-profile transfer between donors, Outfit Maker sections, Remove all clothes and mouse hit areas. It also writes build/preview.html, a static render of each menu screen made with the real drawing code.
+2. MSVC builds MinHook, then CheckMenu.exe and runs it against disposable collections. The checks cover repeated applications, head preservation, story and NPC skin previews, clothing layers, rejected changes, the repair of a broken look, input mappings, unique labels, preference round trips, body-profile transfer between donors, Outfit Maker sections, Remove all clothes and mouse hit areas. It also writes build/preview.html, a static render of each menu screen made with the real drawing code.
 3. The plugin and banner are in build/. Banner.ps1 can regenerate the artwork on Windows with Georgia, Bahnschrift and Segoe UI. package.ps1 writes a ZIP and checksum under dist/. New builds can differ in timestamps and hashes. Update the version, installer digest and documentation before publishing your own release.
 
 ## Runtime checklist
@@ -29,6 +29,7 @@ Check both layouts with Win + Space while the menu is visible. Compare the Lucia
 - ShapeRuntime.hpp reads and writes body controls; ShopWardrobe.hpp and DressObserver.hpp keep the look through shops and the game's own outfit changes. Tone.hpp and SkinMatch.hpp handle skin tone.
 - OutfitMaker.hpp, OutfitPreview.hpp, ShopCatalog.hpp and OutfitNames.hpp implement Outfit Maker. ModelSearch.hpp and FavoriteModels.hpp implement search and favourites.
 - HeadMerge.hpp builds both preview and player collections. Collection.hpp contains build-specific read access and checks.
+- Repair.hpp finds what is missing from a broken look and lists Lucia's own parts; CheckRepair.hpp tests it.
 - Studio.hpp draws the whole menu and owns its hit areas. Labels.hpp and LastLook.hpp hold display names and the persisted selection.
 
 The supported build is deliberately pinned. Revalidate the collection layout, function signatures, offsets and input data before supporting any other game build.

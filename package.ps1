@@ -16,8 +16,8 @@ Copy-Item "$root\third_party\vise\LICENSE-Kerosene" "$stage\LICENSE-Kerosene.txt
 Copy-Item "$root\third_party\modmee\NOTICE-Z-ROX.md" "$stage\NOTICE-Z-ROX.md"
 Copy-Item "$root\third_party\modmee\NOTICE.md" "$stage\NOTICE-ModMee.md"
 Copy-Item "$root\third_party\minhook\LICENSE.txt" "$stage\LICENSE-MinHook.txt"
-$zip=Join-Path $dist 'LuciaMorph-v0.9.0.zip'
+$zip=Join-Path $dist 'LuciaMorph-v0.9.1.zip'
 Compress-Archive -Path "$stage\*" -DestinationPath $zip -Force
 $hash=(Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash
-"$hash  LuciaMorph-v0.9.0.zip" | Set-Content "$zip.sha256" -Encoding ASCII
+"$hash  LuciaMorph-v0.9.1.zip" | Set-Content "$zip.sha256" -Encoding ASCII
 Write-Output $hash

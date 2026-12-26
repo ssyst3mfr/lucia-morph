@@ -34,7 +34,7 @@ constexpr Rect skinReset{384,584,88,36}, skinCancel{480,584,88,36}, skinSave{576
 constexpr Rect rotateLeft{48,658,40,40}, rotateRight{94,658,40,40};
 constexpr Rect fullFrame{146,658,86,40}, portraitFrame{238,658,86,40};
 constexpr Rect zoomBar{340,658,222,40}, resetFrame{572,658,100,40};
-constexpr Rect restoreButton{left,724,196,52}, applyButton{244,724,440,52};
+constexpr Rect restoreButton{left,724,196,52}, applyButton{244,724,440,52}, supportButton{244,832,240,32};
 
 // Outfit Maker screen.
 Rect sectionRect(int i){const float w=(inner-18.f)/4.f;return {left+i*(w+6.f),88,w,34};}
@@ -508,7 +508,8 @@ void interact(int& tab,int& sel,int& variant,DWORD& key){
     if(inside(zoomBar)){drag=zoomDrag;setZoom();return;}
     if(inside(stage)&&view.ready){drag=panDrag;lastX=mx;lastY=my;return;}
     if(inside(rotateLeft)||inside(rotateRight)){view.angle+=(inside(rotateLeft)?-1:1)*.78539816f;return;}
-    if(inside(restoreButton)){if(tint::panel)tint::input(VK_ESCAPE);key=restoreLookAction;}
+    if(inside(restoreButton)){if(tint::panel)tint::input(VK_ESCAPE);key=restoreLookAction;return;}
+    if(inside(supportButton))key=supportAction;
 }
 
 void render(int tab,int selected,int variant){
@@ -615,6 +616,7 @@ void render(int tab,int selected,int variant){
     txt(keyboard().azerty?"A / E  Tabs     ↑ ↓  Models     ← →  Outfit     W / X  Turn     F  Favorite":
         "Q / E  Tabs     ↑ ↓  Models     ← →  Outfit     Z / X  Turn     F  Favorite",left,808,13,faint);
     txt("Enter  Apply     F4  Close",left,842,13,faint);
+    button(supportButton,"Support me: buy me a coffee",Style::Ghost,true,14);
     if(!view.ready)
         stageCover(!row?"Select a model":(view.failed||!nativeStage::active)?"Preview unavailable":"Loading preview…");
     else stagePill(view.poseHeld?"Pose held   ·   drag to move":"Drag to move   ·   use the toolbar to frame");

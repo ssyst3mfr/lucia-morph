@@ -1,3 +1,37 @@
+# Lucia Morph v0.9.1
+
+**Lucia Morph can now repair an invisible Lucia.** Some saves made with a character mod that was later removed load her without a head or a body. This version gives her own parts back.
+
+## What changed
+
+**Repair for a broken save.** When the game loads Lucia without a head, and the same broken look is read for six seconds on foot and outside cutscenes, the mod puts back her own head, eyes, teeth, brows, lashes and skin, plus her body if it is missing. Clothes, hair and body parts she still wears are kept. If she has no clothes left, she also gets a basic outfit. The mod checks the result, then asks you to save to a new slot. It never changes a complete look, and it stops after two tries.
+
+**Restore Lucia works without a backup.** The button used to do nothing when the save itself was broken, because the original look was only known during the session where you changed it. It now runs the same repair, and also handles a missing body.
+
+**Her look follows her.** The last look you applied comes back when Lucia joins you while you play as Jason, or when you switch back to her, if the game dressed her again.
+
+**Clearer uninstall steps.** Press Restore Lucia and save your game before you remove the mod. The guide has a new section for an invisible character.
+
+**Support button.** A button in the menu opens ko-fi.com/ssyst3m in your browser. Nothing opens unless you click it.
+
+## Limits
+
+Lucia Morph never changes Jason, so it cannot repair him. If Lucia wears items from another mod that the game does not know, the automatic repair stays off and Restore Lucia does it on request.
+
+## Install or update
+
+Close the game. With ViceHook installed, run this from any PowerShell directory. Replace only `D:\VODKA\mods` with the full path of the folder containing `ViceHook.dll`.
+
+```powershell
+& ([scriptblock]::Create((Invoke-WebRequest -UseBasicParsing 'https://raw.githubusercontent.com/ssyst3mfr/lucia-morph/v0.9.1/install.ps1').Content)) -ModsDir 'D:\VODKA\mods'
+```
+
+For manual installation, extract **LuciaMorph-v0.9.1.zip** and copy the two files inside its mods folder next to ViceHook.dll. Your saved look is kept.
+
+## Test status
+
+Offline checks pass: 35 test groups, including two new ones for the repair. Lucia's parts were read from the game's own files. The repair, the look that follows her and the support button have not been confirmed in game, and we had no broken save to try. Keep your old save, and use [Issues](https://github.com/ssyst3mfr/lucia-morph/issues) to tell us how it goes.
+
 # Lucia Morph v0.9.0
 
 **Every NPC now gives Lucia its real body, and a new Outfit Maker lets you build looks piece by piece.** The menu has been redesigned around a live mannequin and works with the mouse.

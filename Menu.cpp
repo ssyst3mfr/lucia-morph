@@ -9,9 +9,12 @@
 #include <limits>
 #include <cwctype>
 #include <MinHook.h>
+#include <objbase.h>
+#include <shellapi.h>
 #include "nativecaller.h"
 #include "extendedshops_api.h"
 #include "Collection.hpp"
+#include "Repair.hpp"
 #include "ShopCatalog.hpp"
 #include "PreviewHair.hpp"
 #include "ped_catalog_data.hpp"
@@ -36,7 +39,7 @@ constexpr uint64_t player=0x6471F11FF69D8A77ull,exists=0xD1F0E9882BD42914ull,
  loaded=0xFCB8DFE9665755DBull,applyRequest=0x33E80177B03DA5B6ull,
  worn=0xC876053467457493ull;
 constexpr int page=9;
-constexpr DWORD restoreLookAction=0x10000;
+constexpr DWORD restoreLookAction=0x10000,supportAction=0x10004;
 namespace bodyShape {
 using Values=std::map<uint32_t,float>;
 constexpr float tolerance=.002f;
@@ -105,6 +108,9 @@ bool eligible(Entity e){
     return live(e) && vh::invoke<bool>(human,e) && !vh::invoke<bool>(male,e)
         && !vh::invoke<bool>(dead,e) && !vh::invoke<bool>(vehicle,e,false,false,false);
 }
+// Lucia not controlled by the player (after a switch to Jason) to dress; empty = the player.
+Entity g_dressTarget{};
+Entity subject(){return live(g_dressTarget)?g_dressTarget:current();}
 #ifdef CHECK_MENU
 void note(const char* line){puts(line);}
 #else
@@ -133,7 +139,7 @@ bool unchanged(Entity ped,const morph::Plan& plan,bool allowUnchanged=false){
     auto deadline=GetTickCount64()+1250;
     uint64_t stable=0;
     do{
-        if(!live(ped)||current()!=ped) return false;
+        if(!live(ped)||subject()!=ped) return false;
         if(readWorn(ped,actual)&&plan.matches(actual,allowUnchanged)){
             if(!stable)stable=GetTickCount64();
             if(GetTickCount64()-stable>=120){
@@ -177,7 +183,7 @@ bool loadAndApply(unsigned collection,Entity target){
     auto start=GetTickCount64();
     do {
         WAIT(0);
-        if(current()!=target || !live(target) || vh::invoke<uint64_t>(model,target)!=ownerModel) return false;
+        if((current()!=target&&subject()!=target&&owner!=target) || !live(target) || vh::invoke<uint64_t>(model,target)!=ownerModel) return false;
         auto req=vh::invoke<Entity>(request,collection);
         req.b=uint32_t(req.b);
         if(!req.valid() || !vh::invoke<bool>(loaded,req)) continue;
@@ -222,16 +228,21 @@ bool restore(){
 }
 bool covered(const morph::Parts& items);
 bool storySkinMode=true;
+// Last look applied this session: the keeper puts it back when Lucia loses it.
+const PedCatalogEntry* g_appliedRow=nullptr;
+unsigned g_appliedLook=0;
+morph::Parts g_appliedParts;
 constexpr uint64_t mandyModel=0x95460bfdb3907738ull;
 void attempt(Entity donor,const morph::Parts& required,Entity& lease,const PedCatalogEntry& row,unsigned look,unsigned* source=nullptr,const bodyShape::Values* capturedShape=nullptr){
-    auto p=current();
+    auto p=subject();
     if(!eligible(p)){note("MorphMenu | Switch to Lucia and exit your vehicle");return;}
+    if(valid(backup)&&!live(owner))forget();  // the original Lucia was replaced by the game
     if(valid(backup)&&(owner!=p||ownerModel!=vh::invoke<uint64_t>(model,p))){
-        if(!restore()||current()!=p)return;
+        if(!restore()||subject()!=p)return;
     }
     unsigned src=invalid;
     bool copied=false;
-    if(current()==p && eligible(donor) && donor!=p){
+    if(subject()==p && eligible(donor) && donor!=p){
         if(source&&valid(*source)){
             src=*source;*source=invalid;copied=true;
         }else{
@@ -239,7 +250,7 @@ void attempt(Entity donor,const morph::Parts& required,Entity& lease,const PedCa
             copied=valid(src) && vh::invoke<bool>(outfit,donor,src);
         }
     }
-    if(copied && current()==p && eligible(p)){
+    if(copied && subject()==p && eligible(p)){
         owner=p;ownerModel=vh::invoke<uint64_t>(model,p);
         const bool first=!valid(backup);
         if(first)backup=vh::invoke<unsigned>(alloc);
@@ -285,6 +296,7 @@ void attempt(Entity donor,const morph::Parts& required,Entity& lease,const PedCa
                     wardrobe::arm(p,plan,donorShape,row.name);
 #endif
                     if(!writeLook(row,look,storySkinMode))note("Lucia Morph | Could not save your selection");
+                    g_appliedRow=&row;g_appliedLook=look;g_appliedParts=plan.changed;
                     note("MorphMenu | Look applied • Restore Lucia is in F4");
                 }else{
                     note("MorphMenu | Verification failed • Restoring original look");
@@ -296,6 +308,42 @@ void attempt(Entity donor,const morph::Parts& required,Entity& lease,const PedCa
     }else note("MorphMenu | Incompatible model or outfit");
     if(valid(src)) vh::invoke<void>(release,src);
 }
+#ifndef CHECK_MENU
+// Lucia (the player, or left to the game after a switch to Jason) and whether she still wears the applied look.
+constexpr uint64_t luciaStory=0x6b13b6b43f959856ull,nearbyPeds=0x8173B594DC070A03ull;
+bool readable(uint64_t p,size_t n){
+    if(p<0x10000||p+n<p)return false;
+    MEMORY_BASIC_INFORMATION mi;
+    for(uint64_t q=p&~0xFFFull;q<p+n;q+=0x1000)
+        if(!VirtualQuery(reinterpret_cast<void*>(q),&mi,sizeof mi)||mi.State!=MEM_COMMIT||
+           (mi.Protect&(PAGE_GUARD|PAGE_NOACCESS))||!(mi.Protect&0xEE))return false;
+    return true;
+}
+Entity findLucia(){
+    const auto me=current();
+    if(live(me)&&vh::invoke<uint64_t>(model,me)==luciaStory)return me;
+    if(!live(me)||!nativeExists(nearbyPeds))return {};
+    alignas(16) uint64_t buf[8]{};
+    vh::invoke<void>(nearbyPeds,me,reinterpret_cast<uint64_t>(buf),-1);
+    const uint64_t arr=buf[0];
+    if(!readable(arr,0x30))return {};
+    const auto q=reinterpret_cast<const uint64_t*>(arr);
+    const uint64_t count=q[2];
+    if(count>256||!readable(arr+0x28,size_t(count)*16))return {};
+    for(uint64_t i=0;i<count;i++){
+        Entity e;e.a=q[5+i*2];e.b=q[6+i*2];
+        if(e.valid()&&e!=me&&live(e)&&vh::invoke<uint64_t>(model,e)==luciaStory)return e;
+    }
+    return {};
+}
+bool wearsApplied(Entity ped){
+    morph::Parts worn;
+    if(!readWorn(ped,worn))return true;  // unreadable: do not touch her
+    for(auto p:g_appliedParts)if(morph::has(worn,p))return true;
+    return false;
+}
+bool repairLucia(Entity ped);
+#endif
 DWORD action=0;
 bool visible=false;
 struct Layout {
@@ -358,6 +406,53 @@ void mockPoly(const float* xy,int n,unsigned color){
 #include "OutfitMaker.hpp"
 #include "OutfitPreview.hpp"
 #include "Studio.hpp"
+#ifndef CHECK_MENU
+// Gives Lucia back the parts missing from her look, usually after a save made
+// with a mod that is no longer installed. True only when they were read back.
+bool repairLucia(Entity ped){
+    if(!eligible(ped)||ped!=current()||vh::invoke<uint64_t>(model,ped)!=luciaStory)return false;
+    morph::Parts before,check;
+    // A look being applied can read as incomplete for a moment.
+    const auto settled=GetTickCount64()+1000;
+    do{
+        if(!live(ped)||ped!=current()||!readWorn(ped,before)||!morph::broken(before))return false;
+        WAIT(40);
+    }while(GetTickCount64()<settled);
+    const bool dressed=std::any_of(before.begin(),before.end(),[](morph::Pair item){
+        const auto part=wardrobe::partSlot(item);
+        return part!=wardrobe::Slot::none&&part!=wardrobe::Slot::feet;
+    });
+    const auto added=morph::missingParts(before,dressed);
+    traceParts("repair, look found",before);
+    traceParts("repair, parts added",added);
+    ownerModel=luciaStory;
+    // An item left by a removed mod may never load: the second pass leaves those out.
+    for(const bool keepForeign:{true,false}){
+        if(!keepForeign&&!morph::foreign(before))break;
+        wardrobe::Collection fixed;
+        if(!valid(fixed.id))break;
+        for(auto item:keepForeign?before:morph::withoutForeign(before))
+            if(!game.insert(fixed.id,item))logLine("Lucia Morph | repair: worn item refused by the game");
+        for(auto item:added)if(!game.insert(fixed.id,item))logLine("Lucia Morph | repair: Lucia item refused by the game");
+        if(!game.read(fixed.id,check)||!morph::repaired(check,before)||!loadAndApply(fixed.id,ped)){
+            if(!eligible(ped)||ped!=current())return false;
+            continue;
+        }
+        const auto until=GetTickCount64()+1250;
+        do{
+            if(!live(ped)||ped!=current())return false;
+            if(readWorn(ped,check)&&morph::repaired(check,before)){
+                note("Lucia Morph | Missing head or body restored • Save to a new slot");
+                return true;
+            }
+            WAIT(40);
+        }while(GetTickCount64()<until);
+        traceParts("repair, look after apply",check);
+    }
+    note("Lucia Morph | Could not repair Lucia • Load an older save");
+    return false;
+}
+#endif
 void key(DWORD k,WORD,BYTE scan,BOOL extended,BOOL alt,BOOL repeat,BOOL up){
     if(k==VK_LBUTTON){studio::held=!up;if(!up)studio::pressed=true;return;}
     if(k==VK_RBUTTON){if(!up&&visible)studio::back=true;return;}
@@ -383,7 +478,7 @@ void run(){
     for(auto id:{player,exists,human,male,dead,vehicle,pos,heading,drop,model,alloc,release,outfit,appearance,equip,request,loaded,applyRequest,worn,morph::removeByTag,morph::insertPair,morph::removeById})
         ready=ready&&nativeExists(id);
     if(!ready){note("MorphMenu | Unsupported game or ViceHook version");for(;;)WAIT(1000);}
-    else note("Lucia Morph 0.9.0 | F4 • LB + right stick click");
+    else note("Lucia Morph 0.9.1 | F4 • LB + right stick click");
     for(auto id:{freeModelLook,ratio,moveTo,turn,show,freeze,collision,ignoreEvents,forwardVec})
         view.available=view.available&&nativeExists(id);
     if(!view.available)note("MorphMenu | Auto mode • Preview unavailable");
@@ -394,7 +489,10 @@ void run(){
     int tab=saved.tab,sel=saved.index,variant=saved.variant;
     tint::load(saved.skin);storySkinMode=saved.skin;
     uint64_t nextCheck=0,stableSince=0;
+    uint64_t keepCheck=0,keepSince=0,keepRetry=0;
+    Entity keepCandidate{},keepPlayer{};int keepTries=0;uint64_t switchedAt=0;
     Entity candidate{};
+    morph::RepairWatch repairWatch;Entity repairPed{};uint64_t repairCheck=0;
     unsigned last=0;
     for(;;){
         WAIT(0);
@@ -462,16 +560,59 @@ void run(){
             if(!visible)previewLocation::captureCamera();
             visible=!visible;pending=false;
         }
+#ifndef CHECK_MENU
+        if(k==supportAction&&visible){
+            visible=false;
+            note("Lucia Morph | Thank you! ko-fi.com/ssyst3m opens in your browser");
+            AllowSetForegroundWindow(ASFW_ANY);
+            // Off the script thread: opening a browser can take a moment.
+            if(const HANDLE thread=CreateThread(nullptr,0,[](LPVOID)->DWORD{
+                const HRESULT co=CoInitializeEx(nullptr,COINIT_APARTMENTTHREADED|COINIT_DISABLE_OLE1DDE);
+                ShellExecuteW(nullptr,L"open",L"https://ko-fi.com/ssyst3m",nullptr,nullptr,SW_SHOWNORMAL);
+                if(SUCCEEDED(co))CoUninitialize();
+                return 0;
+            },nullptr,0,nullptr))CloseHandle(thread);
+        }
+#endif
         if(k==restoreLookAction&&visible){
             pending=false;selectLook(nullptr,0);
             if(restore()){
+                g_appliedRow=nullptr;g_appliedParts.clear();
                 if(!clearLook())note("Lucia Morph | Could not clear the saved look");
                 else note("Lucia Morph | Auto-resume disabled");
+#ifndef CHECK_MENU
+                repairLucia(current());  // no original look to restore when the save itself is broken
+#endif
             }
         }
+#ifndef CHECK_MENU
+        // A save made with a removed mod can load Lucia without a head: give her own back.
+        if(!visible&&!valid(backup)&&GetTickCount64()>=repairCheck){
+            const auto now=GetTickCount64();repairCheck=now+1000;
+            const auto me=current();
+            morph::Parts wornNow;
+            if(eligible(me)&&vh::invoke<uint64_t>(model,me)==luciaStory&&
+               nativeExists(wardrobe::fadedIn)&&vh::invoke<bool>(wardrobe::fadedIn)&&
+               nativeExists(wardrobe::cutscene)&&!vh::invoke<bool>(wardrobe::cutscene)&&readWorn(me,wornNow)){
+                const bool known=me==repairPed;repairPed=me;
+                if(repairWatch.due(now,known,wornNow)){
+                    logLine("Lucia Morph | Lucia has no head in this save: repairing her");
+                    repairLucia(me);
+                    continue;
+                }
+                if(!morph::headless(wornNow))repairCheck=now+5000;
+                else if(!known&&morph::foreign(wornNow))
+                    note("Lucia Morph | Lucia has no head the mod knows • If she is invisible, press Restore Lucia in F4");
+            }else repairWatch.since=0;
+        }
+#endif
         if(pending&&!visible&&GetTickCount64()>=nextCheck){
             auto now=GetTickCount64();nextCheck=now+750;
+#ifndef CHECK_MENU
+            auto p=findLucia();  // also when the game loads on Jason with Lucia nearby
+#else
             auto p=current();
+#endif
             morph::Parts wornNow;
             if(!eligible(p)||!readWorn(p,wornNow)||!morph::has(wornNow,morph::luciaHead)){
                 stableSince=0;
@@ -482,10 +623,34 @@ void run(){
                 auto row=tabs[tab][sel];
                 auto look=variants(*row).at(variant);
                 logLine("Lucia Morph | restoring last selection");
+                g_dressTarget=p==current()?Entity{}:p;
                 selectLook(row,look);view.clicked=now;view.commit=true;
                 continue;
             }
         }
+#ifndef CHECK_MENU
+        // Put the last applied look back on Lucia when the game dressed her again (switch to Jason, call, mission).
+        if(!pending&&!visible&&g_appliedRow&&!g_appliedParts.empty()&&GetTickCount64()>=keepCheck){
+            const auto now=GetTickCount64();keepCheck=now+1000;
+            const auto me=current();
+            if(me!=keepPlayer){keepPlayer=me;switchedAt=now;}
+            const auto lucia=findLucia();
+            // The player may change the clothes of Lucia in shops: only act on her right after a switch back.
+            const bool watched=lucia.valid()&&(lucia!=me||now-switchedAt<30000);
+            const bool lost=watched&&eligible(lucia)&&!wearsApplied(lucia);
+            if(!lost){keepSince=0;if(watched)keepTries=0;}
+            else if(lucia!=keepCandidate){keepCandidate=lucia;keepSince=now;keepTries=0;}
+            else if(!keepSince)keepSince=now;
+            else if(now-keepSince>=3000&&now>=keepRetry&&keepTries<3){
+                keepTries++;keepRetry=now+20000;keepSince=0;
+                g_dressTarget=lucia==current()?Entity{}:lucia;
+                logLine(lucia==current()?"Lucia Morph | Lucia lost her look: restoring it":
+                    "Lucia Morph | Lucia (not controlled) lost her look: restoring it");
+                selectLook(g_appliedRow,g_appliedLook);view.clicked=now;view.commit=true;
+                continue;
+            }
+        }
+#endif
         if(k==VK_ESCAPE||k==VK_BACK) visible=false;
         framing::tick(visible);
         if(!visible){if(studio::game)studio::end();selectLook(nullptr,0);continue;}
@@ -544,6 +709,7 @@ void run(){
 }
 #ifdef CHECK_MENU
 #include "CheckMerge.hpp"
+#include "CheckRepair.hpp"
 #include "ShopWardrobe.hpp"
 int main(){
     setvbuf(stdout,nullptr,_IONBF,0);
@@ -604,6 +770,7 @@ int main(){
     puts("PASS: AZERTY and QWERTY bindings");
     assert(storySkinMode);
     morph::checks();
+    morph::repairChecks();
     assert(covered({0x4A3A9B7Bull,0xD4EB5470ull}));
     indexModels();
     modelSearch::test();outfitMaker::test();
@@ -645,6 +812,7 @@ int main(){
         at(studio::restoreButton);assert(key==restoreLookAction);
         assert(!keyboard().command('R'));
         at(studio::applyButton);assert(key==VK_RETURN);
+        at(studio::supportButton);assert(key==supportAction);
         at(studio::favoriteButton);assert(key=='F');
         at(studio::copySpot);assert(key==previewLocation::copyAction);
         at(studio::makerButton);assert(key==outfitMaker::openAction);

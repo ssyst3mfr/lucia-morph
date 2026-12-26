@@ -1,4 +1,4 @@
-Lucia Morph v0.9.0 | syst3m
+Lucia Morph v0.9.1 | syst3m
 https://github.com/ssyst3mfr/lucia-morph
 
 Windows x64, GTA VI story mode 1.0.2.1 (1794606036), working ViceHook runtime.
@@ -13,11 +13,16 @@ Keyboard: Q/E (AZERTY A/E) tabs, Up/Down select, Left/Right outfit or colour,
 Z/X (AZERTY W/X) turn, Ctrl+F search, F favorite, Enter apply, F4 close.
 Restore Lucia in the menu restores your appearance and clears automatic resume.
 
+Lucia invisible, without head or body after removing a character mod: load the save,
+stay on foot as Lucia for ten seconds, or press Restore Lucia. Then save to a new slot.
+
 If startup fails, check ViceHook.log, game build and ViceHook version. Remove
-LuciaMorph.last with the game closed to reset automatic resume. Remove only
-MorphMenu.asi, LuciaMorph.png and LuciaMorph.last* files to uninstall.
+LuciaMorph.last with the game closed to reset automatic resume.
+
+To uninstall, press Restore Lucia, SAVE YOUR GAME, then close it. Remove only
+MorphMenu.asi, LuciaMorph.png and LuciaMorph.last* files.
 
 Licence: GPL-3.0-or-later (LICENSE). Credits: KLVS and Z-ROX, ModMee, VISE, Kerosene,
 ViceHook, MinHook (NOTICE.md and the notice files in this archive). Full source code:
-https://github.com/ssyst3mfr/lucia-morph/tree/v0.9.0
-Guide en francais: https://github.com/ssyst3mfr/lucia-morph/blob/v0.9.0/docs/FR.md
+https://github.com/ssyst3mfr/lucia-morph/tree/v0.9.1
+Guide en francais: https://github.com/ssyst3mfr/lucia-morph/blob/v0.9.1/docs/FR.md

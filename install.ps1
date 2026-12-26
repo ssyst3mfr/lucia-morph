@@ -2,8 +2,8 @@
 [CmdletBinding()]
 param([string]$ModsDir,[string]$Archive)
 $ErrorActionPreference='Stop'
-$expected='B476ABA96A489A0CB9EFEB7908AAE94622993FA6A4B075EB0332C932D63334DE'
-$url='https://github.com/ssyst3mfr/lucia-morph/releases/download/v0.9.0/LuciaMorph-v0.9.0.zip'
+$expected='8BF9879F2B504E0F8B55411716C9CF794D72841BF5222CB06406A2BF89133B14'
+$url='https://github.com/ssyst3mfr/lucia-morph/releases/download/v0.9.1/LuciaMorph-v0.9.1.zip'
 if(!$ModsDir){
     $ModsDir=(Get-Location).Path
     if(!(Test-Path -LiteralPath (Join-Path $ModsDir 'ViceHook.dll'))){
@@ -45,4 +45,4 @@ foreach($name in $files){
     if((Get-FileHash -LiteralPath $source).Hash -ne (Get-FileHash -LiteralPath $target).Hash){throw "Check failed for $name"}
 }
 if([IO.Directory]::Exists($backup)){Write-Host "Previous files saved in $backup"}
-Write-Host "Lucia Morph 0.9.0 installed in $ModsDir. Press F4 while playing as Lucia."
+Write-Host "Lucia Morph 0.9.1 installed in $ModsDir. Press F4 while playing as Lucia."
